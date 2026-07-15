@@ -1,0 +1,1889 @@
+<!DOCTYPE html>
+<html id="root" lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no,date=no,address=no,email=no">
+<meta name="theme-color" content="#E8522A">
+<title>تشخيص جاهزية العلامة التجارية</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --g:#E8522A;--gd:#C03E18;--gl:#FEF0EB;--gt:#7A2410;
+  --am:#C07A00;--re:#A32D2D;
+  --bl:#185FA5;--bll:#E6F1FB;--blt:#042C53;
+  --bg:#FAFAF9;--ca:#fff;--bo:#E5E3DC;--b2:#D3D1C7;
+  --tx:#1a1a18;--t2:#5F5E5A;--t3:#888780;
+  --r:10px;--rl:14px;
+}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--tx);-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+button,.size-card,.btn-main{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#shell{max-width:720px;margin:0 auto;padding:1.5rem 1.25rem 4rem}
+#lang-bar{display:flex;justify-content:flex-end;gap:6px;margin-bottom:1rem}
+.lang-btn{padding:5px 14px;font-size:13px;font-weight:600;border:1.5px solid var(--g);border-radius:20px;cursor:pointer;background:transparent;color:var(--g)}
+.lang-btn:hover{background:var(--gl)}
+.lang-btn.lang-active{background:var(--g);color:#fff}
+.hd{text-align:center;margin-bottom:1.5rem}
+.lp{display:inline-block;background:var(--gl);color:var(--gt);padding:4px 14px;border-radius:20px;font-size:12px;font-weight:600;margin-bottom:.75rem}
+.hd h1{font-size:22px;font-weight:700;margin-bottom:5px;line-height:1.3}
+.hd p{font-size:13px;color:var(--t2);line-height:1.6}
+.pills{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+.pill{background:var(--ca);border:1px solid var(--bo);border-radius:12px;padding:3px 11px;font-size:11px;color:var(--t2)}
+.card{background:var(--ca);border:1px solid var(--bo);border-radius:var(--rl);padding:1.25rem;margin-bottom:1rem}
+.fi{width:100%;padding:9px 12px;border:1px solid var(--bo);border-radius:var(--r);font-size:16px;color:var(--tx);background:var(--bg);outline:none;font-family:inherit}
+.fi:focus{border-color:var(--g);background:var(--ca)}
+.fl{display:block;font-size:12px;font-weight:500;color:var(--t2);margin-bottom:4px}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.btn-main{width:100%;padding:12px;background:var(--g);color:#fff;border:none;border-radius:var(--r);font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;transition:background .15s}
+.btn-main:hover{background:var(--gd)}
+.btn-main:disabled{opacity:.4;cursor:not-allowed}
+.btn-back{padding:9px 20px;border:1px solid var(--b2);border-radius:var(--r);cursor:pointer;font-size:13px;font-weight:500;background:var(--ca);color:var(--tx);font-family:inherit}
+.btn-back:disabled{opacity:.4;cursor:not-allowed}
+.btn-sec{width:100%;padding:10px;background:var(--ca);color:var(--t2);border:1px solid var(--b2);border-radius:var(--r);font-size:13px;cursor:pointer;font-family:inherit}
+.prog-wrap{margin-bottom:1.5rem}
+.prog-meta{display:flex;justify-content:space-between;font-size:12px;color:var(--t3);margin-bottom:6px}
+.prog-track{height:5px;background:var(--bo);border-radius:3px}
+.prog-fill{height:5px;background:var(--g);border-radius:3px;transition:width .3s}
+.sec-tag{display:inline-block;font-size:11px;font-weight:600;color:var(--gt);background:var(--gl);padding:2px 10px;border-radius:10px;margin-bottom:.6rem}
+.q-txt{font-size:16px;font-weight:500;line-height:1.55;margin-bottom:1.1rem}
+.opts{display:flex;flex-direction:column;gap:8px;margin-bottom:1.5rem}
+.opt{padding:12px 14px;border:1px solid var(--bo);border-radius:var(--r);cursor:pointer;font-size:13px;background:var(--ca);display:flex;align-items:center;justify-content:space-between;gap:10px;transition:border-color .12s,background .12s}
+[dir=rtl] .opt{flex-direction:row-reverse}
+[dir=ltr] .opt{flex-direction:row}
+.opt-dot{width:17px;height:17px;border-radius:50%;border:1.5px solid var(--b2);flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.opt:hover,.opt.ch{border-color:var(--g);background:var(--gl)}
+.opt.ch .opt-dot{border-color:var(--g);background:var(--g)}
+.nav-row{display:flex;justify-content:space-between;align-items:center;margin-top:.9rem}
+.q-num{font-size:12px;color:var(--t3)}
+.unc-row{display:flex;justify-content:flex-end;margin-top:.5rem}
+.btn-unc{font-size:11px;padding:4px 12px;border:1px dashed var(--b2);border-radius:8px;background:transparent;color:var(--t3);cursor:pointer;font-family:inherit}
+.btn-unc:hover,.btn-unc.on{border-color:var(--am);color:var(--am);background:#FFF8EC}
+.badge{display:inline-block;padding:3px 11px;border-radius:12px;font-size:11px;font-weight:700}
+.bs{background:var(--gl);color:var(--gt)}
+.bp{background:var(--bll);color:var(--blt)}
+.be{background:#E7F7F1;color:#0F6E56}
+.cov-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px;margin-top:.75rem}
+.cov-f{font-size:13px;color:var(--tx)}
+.cov-f span{font-size:11px;color:var(--t3);display:block;margin-bottom:1px}
+.lc-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1rem}
+.lc-card{background:var(--ca);border:1px solid var(--bo);border-radius:var(--rl);padding:1rem}
+.lc-lbl{font-size:10px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:.35rem}
+.lc-val{font-size:14px;font-weight:700;margin-bottom:.3rem}
+.lc-sub{font-size:12px;color:var(--t2);line-height:1.45}
+.lc-bar{height:5px;background:var(--bo);border-radius:3px;margin-top:.5rem}
+.lc-fill{height:5px;border-radius:3px}
+.ov-card{background:var(--ca);border:1px solid var(--bo);border-radius:var(--rl);padding:1.1rem;margin-bottom:1rem;display:flex;align-items:center;gap:1.25rem;flex-wrap:wrap}
+.ring-wrap{position:relative;width:70px;height:70px;flex-shrink:0}
+.ring-svg{transform:rotate(-90deg)}
+.ring-bg{fill:none;stroke:var(--bo);stroke-width:7}
+.ring-fill{fill:none;stroke-width:7;stroke-linecap:round}
+.ring-num{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:16px;font-weight:700}
+.ov-lbl{font-size:12px;color:var(--t2);margin-bottom:2px}
+.ov-val{font-size:15px;font-weight:600;margin-bottom:3px}
+.ov-desc{font-size:12px;color:var(--t2);line-height:1.45}
+.sc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(95px,1fr));gap:7px;margin-bottom:1rem}
+.sc-card{background:var(--ca);border:1px solid var(--bo);border-radius:var(--r);padding:9px;text-align:center;position:relative}
+.sc-card.unc{border-color:var(--am)}
+.sc-dot{position:absolute;top:4px;width:7px;height:7px;border-radius:50%;background:var(--am)}
+[dir=rtl] .sc-dot{left:4px} [dir=ltr] .sc-dot{right:4px}
+.sc-lbl{font-size:10px;color:var(--t2);margin-bottom:5px;line-height:1.35}
+.sc-bar{height:3px;background:var(--bo);border-radius:2px;margin-bottom:4px}
+.sc-fill{height:3px;border-radius:2px}
+.sc-val{font-size:11px;font-weight:700}
+.warn-box{background:#FFF8EC;border:1px solid #F5D98B;border-radius:var(--r);padding:.75rem .9rem;margin-bottom:1rem;font-size:13px;color:#6B4A00;line-height:1.65}
+.warn-box b{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.04em;color:#854F0B;margin-bottom:4px}
+.pkg-card{border:1px solid var(--bo);border-radius:var(--rl);overflow:hidden;margin-bottom:1rem}
+.pkg-head{padding:.9rem 1.1rem;border-bottom:1px solid var(--bo);display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap;background:linear-gradient(135deg,#FEF0EB,#fff)}
+.pkg-name{font-size:15px;font-weight:700}
+.pkg-body{padding:1.1rem}
+.sec-hd{font-size:10px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.6rem;padding-bottom:4px;border-bottom:1px solid var(--bo)}
+.rf-grid,.opp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:7px;margin-bottom:1rem}
+.rf-card{background:#FEF2F2;border:1px solid #FECACA;border-radius:var(--r);padding:9px 11px}
+.rf-t{font-size:11px;font-weight:700;color:var(--re);margin-bottom:2px}
+.rf-a{font-size:11px;color:#7F1D1D;line-height:1.45}
+.opp-card{background:#F0FDF8;border:1px solid #A7F3D0;border-radius:var(--r);padding:9px 11px}
+.opp-t{font-size:11px;font-weight:700;color:#065F46;margin-bottom:2px}
+.opp-a{font-size:11px;color:#064E3B;line-height:1.45}
+.pain-list{display:flex;flex-direction:column;gap:6px;margin-bottom:1rem}
+.pain-row{display:flex;gap:9px;align-items:flex-start;font-size:13px;line-height:1.45}
+.pain-dot{width:6px;height:6px;border-radius:50%;background:var(--re);flex-shrink:0;margin-top:5px}
+.pri-tbl{width:100%;border-collapse:collapse;margin-bottom:1rem;font-size:12px}
+.pri-tbl th{padding:6px 9px;background:var(--bg);color:var(--t2);font-weight:600;border-bottom:1px solid var(--bo)}
+[dir=rtl] .pri-tbl th{text-align:right} [dir=ltr] .pri-tbl th{text-align:left}
+.pri-tbl td{padding:6px 9px;border-bottom:1px solid var(--bo)}
+.pri-tbl tr:last-child td{border-bottom:none}
+.ih{color:var(--re);font-weight:700} .im{color:var(--am);font-weight:600} .il{color:#1D9E75;font-weight:600}
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:7px;margin-bottom:1rem}
+.svc-card{background:var(--gl);border:1px solid #FBBFA8;border-radius:var(--r);padding:10px 12px}
+.svc-icon{font-size:16px;margin-bottom:4px}
+.svc-t{font-size:12px;font-weight:700;color:var(--gt);margin-bottom:3px}
+.svc-d{font-size:11px;color:var(--gd);line-height:1.4}
+.plan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:1rem}
+.plan-card{background:var(--ca);border:1px solid var(--bo);border-radius:var(--r);padding:9px 10px}
+.plan-m{font-size:10px;font-weight:700;color:var(--gt);background:var(--gl);display:inline-block;padding:2px 7px;border-radius:8px;margin-bottom:5px}
+.plan-t{font-size:12px;font-weight:600;margin-bottom:3px;line-height:1.35}
+.plan-k{font-size:11px;color:var(--t3)}
+.steps-box{background:var(--gl);border-radius:var(--rl);padding:.9rem 1.1rem;margin-bottom:1rem}
+.steps-t{font-size:12px;font-weight:700;color:var(--gt);margin-bottom:.6rem}
+.steps-list{display:flex;flex-direction:column;gap:6px}
+.step-row{font-size:12px;color:var(--gd);display:flex;gap:8px;line-height:1.45}
+.step-n{font-weight:800;flex-shrink:0}
+.radar-wrap{background:var(--ca);border:1px solid var(--bo);border-radius:var(--rl);padding:1rem;margin-bottom:1rem;text-align:center}
+.radar-title{font-size:10px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.75rem}
+.cta-block{background:linear-gradient(135deg,var(--g),var(--gd));border-radius:var(--rl);padding:1.25rem;margin-bottom:1rem;color:#fff;text-align:center}
+.cta-title{font-size:16px;font-weight:700;margin-bottom:.4rem}
+.cta-sub{font-size:12px;opacity:.85;margin-bottom:1rem;line-height:1.5}
+.cta-btn{background:#fff;color:var(--g);padding:10px 24px;border-radius:var(--r);font-size:13px;font-weight:700;cursor:pointer;border:none;font-family:inherit}
+.act-btns{display:flex;flex-direction:column;gap:7px;margin-top:1.25rem}
+.pnote{text-align:center;font-size:11px;color:var(--t3);margin-top:.6rem}
+@media print{
+  body{-webkit-print-color-adjust:exact;print-color-adjust:exact;background:#fff}
+  #lang-bar,.act-btns,.pnote,.no-print,.cta-block,.modal-overlay{display:none!important}
+  #shell{padding:.3rem;max-width:100%}
+
+  /* Small/medium standalone blocks: keep each whole, never split mid-block */
+  .sum-hero,.coi-block,.fin-gap,.ov-card,.warn-box,.followup-box,.card,.radar-wrap{
+    break-inside:avoid; page-break-inside:avoid;
+  }
+
+  /* Atomic cards inside grids: keep each single card intact,
+     but do NOT protect the whole grid/section (which can be taller
+     than one page and would otherwise leave big blank gaps) */
+  .lc-card,.sc-card,.rf-card,.opp-card,.svc-card,.plan-card,.coi-card,
+  .sum-weak-card,.pain-row,.step-row,.followup-opt,.pri-tbl tr,
+  .cov-f,.consultant-badge,.lead-code-badge{
+    break-inside:avoid; page-break-inside:avoid;
+  }
+
+  /* Keep headings glued to the content that follows them */
+  .sec-hd,.radar-title,.pkg-head,.coi-title,.fin-gap-title{
+    break-after:avoid; page-break-after:avoid;
+  }
+
+  /* Keep the radar chart (svg) intact as one piece */
+  .radar-wrap svg{break-inside:avoid; page-break-inside:avoid}
+
+  p,li{orphans:3;widows:3}
+  .plan-grid{grid-template-columns:repeat(3,1fr)!important}
+}
+@page{margin:1.2cm;size:A4}
+@media(max-width:500px){.q-txt{font-size:15px}.hd h1{font-size:20px}.ov-card,.lc-grid,.plan-grid{flex-direction:column;grid-template-columns:1fr}}
+
+.modal-overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.55);z-index:9000;align-items:center;justify-content:center;padding:1rem}
+.modal-overlay.open{display:flex}
+.modal-box{background:#fff;border-radius:16px;padding:1.5rem;max-width:420px;width:100%;position:relative;max-height:90vh;overflow-y:auto}
+.modal-close{position:absolute;top:10px;background:none;border:none;font-size:22px;cursor:pointer;color:#888;line-height:1}
+[dir=rtl] .modal-close{left:10px}
+[dir=ltr] .modal-close{right:10px}
+.modal-title{font-size:16px;font-weight:700;color:var(--tx);margin-bottom:.3rem}
+.modal-sub{font-size:12px;color:var(--t2);line-height:1.55;margin-bottom:1rem}
+.bk-fi{width:100%;padding:9px 12px;border:1px solid var(--bo);border-radius:var(--r);font-size:16px;color:var(--tx);background:var(--bg);outline:none;font-family:inherit;margin-bottom:10px}
+.bk-fi:focus{border-color:var(--g);background:#fff}
+.bk-lbl{display:block;font-size:12px;font-weight:500;color:var(--t2);margin-bottom:4px}
+.bk-btns{display:flex;gap:8px;margin-top:.5rem}
+.bk-wa{flex:1;padding:11px;background:#25D366;color:#fff;border:none;border-radius:var(--r);font-size:13px;font-weight:700;cursor:pointer;font-family:inherit}
+.bk-email{flex:1;padding:11px;background:var(--g);color:#fff;border:none;border-radius:var(--r);font-size:13px;font-weight:700;cursor:pointer;font-family:inherit}
+.bk-wa:hover{background:#1ebe5d} .bk-email:hover{background:var(--gd)}
+.pdf-tip{background:var(--gl);border-radius:var(--r);padding:.75rem 1rem;font-size:12px;color:var(--gt);line-height:1.6;margin-bottom:1rem;border:1px solid #FBBFA8}
+.pdf-tip b{display:block;font-weight:700;margin-bottom:3px}
+
+.coi-block{background:var(--ca);border:1.5px solid var(--bo);border-radius:var(--rl);padding:1.25rem;margin-bottom:1rem;color:var(--tx)}
+.coi-title{font-size:15px;font-weight:700;margin-bottom:.3rem;color:var(--tx)}
+.coi-sub{font-size:11px;opacity:.75;margin-bottom:1rem;line-height:1.5;color:var(--t2)}
+.coi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-bottom:1rem}
+.coi-card{background:var(--bg);border:1px solid var(--bo);border-radius:var(--r);padding:.75rem;text-align:center}
+.coi-icon{font-size:18px;margin-bottom:4px}
+.coi-lbl{font-size:10px;opacity:.75;margin-bottom:3px;line-height:1.3;color:var(--t2)}
+.coi-val{font-size:16px;font-weight:700;color:var(--gd)}
+.coi-val.danger{color:var(--re)}
+.coi-val.warn{color:var(--am)}
+.coi-msg{font-size:12px;line-height:1.6;color:var(--gt);background:var(--gl);border:1px solid #FBBFA8;border-radius:var(--r);padding:.65rem .9rem}
+.coi-msg b{color:var(--gd);font-weight:700}
+
+
+.size-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:1.1rem}
+.size-card{border:1.5px solid var(--bo);border-radius:var(--r);padding:.85rem .75rem;cursor:pointer;text-align:center;transition:all .15s;background:var(--ca)}
+.size-card:hover{border-color:var(--g);background:var(--gl)}
+.size-card.sel{border-color:var(--g);background:var(--gl);box-shadow:0 0 0 3px rgba(232,82,42,.12)}
+.size-icon{font-size:24px;margin-bottom:5px}
+.size-lbl{font-size:13px;font-weight:700;color:var(--tx);margin-bottom:2px}
+.size-sub{font-size:10px;color:var(--t3);line-height:1.35}
+.sum-hero{background:var(--ca);border:1.5px solid var(--bo);border-radius:var(--rl);padding:1.5rem;margin-bottom:1rem;color:var(--tx);text-align:center}
+.sum-score{font-size:56px;font-weight:800;line-height:1;margin-bottom:4px;color:var(--g)}
+.sum-label{font-size:14px;font-weight:600;margin-bottom:.3rem;color:var(--tx)}
+.sum-bench{font-size:11px;opacity:.7;margin-bottom:1rem;color:var(--t2)}
+.sum-desc{font-size:13px;line-height:1.65;background:var(--bg);border:1px solid var(--bo);border-radius:var(--r);padding:.75rem 1rem;margin-bottom:1rem;text-align:right;color:var(--tx)}
+[dir=ltr] .sum-desc{text-align:left}
+.sum-weak{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:1rem}
+.sum-weak-card{background:var(--bg);border:1px solid var(--bo);border-radius:var(--r);padding:.65rem .5rem;text-align:center}
+.sum-weak-lbl{font-size:9px;opacity:.75;margin-bottom:3px;line-height:1.3;color:var(--t2)}
+.sum-weak-val{font-size:14px;font-weight:700;color:var(--re)}
+.sum-btn{width:100%;padding:13px;background:var(--g);color:#fff;border:none;border-radius:var(--r);font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;margin-bottom:8px;transition:background .15s}
+.sum-btn:hover{background:var(--gd)}
+.sum-btn-sec{width:100%;padding:11px;background:var(--ca);color:var(--tx);border:1px solid var(--b2);border-radius:var(--r);font-size:13px;cursor:pointer;font-family:inherit;margin-bottom:6px;transition:background .15s}
+.sum-btn-sec:hover{background:var(--gl)}
+.bench-bar{height:5px;background:var(--bo);border-radius:3px;margin-bottom:6px;position:relative}
+.bench-yours{height:5px;border-radius:3px;position:absolute;top:0;background:var(--g)}
+.bench-avg-line{position:absolute;top:-4px;width:2px;height:13px;background:var(--am);border-radius:1px}
+.bench-chip{display:inline-block;background:#F0F7FF;border:1px solid #C3DDF8;border-radius:20px;padding:3px 10px;font-size:11px;color:var(--bl);margin-bottom:.6rem}
+.btn-share{width:100%;padding:11px;background:#25D366;color:#fff;border:none;border-radius:var(--r);font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:6px;transition:background .15s}
+.btn-share:hover{background:#1ebe5d}
+.save-note{text-align:center;font-size:10px;color:#aaa;margin-top:.6rem;display:flex;align-items:center;justify-content:center;gap:4px}
+.save-dot{width:6px;height:6px;border-radius:50%;background:#25D366;display:inline-block}
+.sec-select{width:100%;padding:10px 12px;border:1.5px solid var(--bo);border-radius:var(--r);
+  font-size:16px;color:var(--tx);background:var(--ca);outline:none;font-family:inherit;
+  cursor:pointer;appearance:none;-webkit-appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23888' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat}
+[dir=rtl] .sec-select{background-position:left 12px center;padding-left:32px}
+[dir=ltr] .sec-select{background-position:right 12px center;padding-right:32px}
+.sec-select:focus{border-color:var(--g)}
+.sec-select.filled{border-color:var(--g);background-color:#FEFAF9}
+.sec-req{color:var(--re);font-size:11px;margin-top:4px;display:none}
+.sec-req.show{display:block}
+.q-hint{background:#F8F6FF;border-top:2px solid #E0DBFA;border-radius:0 0 var(--r) var(--r);
+  padding:.5rem .9rem;margin-top:-8px;margin-bottom:.9rem;font-size:11px;color:#5A5292;line-height:1.6;
+  display:flex;align-items:flex-start;gap:6px}
+.q-hint::before{content:'💡';font-size:12px;flex-shrink:0;margin-top:1px}
+.sector-badge{display:inline-block;background:#F0F0FF;border:1px solid #C5C0F0;border-radius:20px;padding:3px 10px;font-size:11px;color:#3D3270;margin-bottom:.5rem}
+.onboard-step{font-size:10px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.5rem}
+.consultant-badge{background:linear-gradient(135deg,var(--gl),#fff);border:1px solid #FBBFA8;border-radius:var(--rl);padding:.85rem 1rem;margin-bottom:.9rem;text-align:center}
+.consultant-name{font-size:14px;font-weight:800;color:var(--gt)}
+.consultant-title{font-size:10.5px;color:var(--t2);margin-top:1px;margin-bottom:.5rem}
+.consultant-contact{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.consultant-contact a{font-size:10.5px;color:var(--gd);text-decoration:none;font-weight:700;background:#fff;border:1px solid #FBBFA8;border-radius:20px;padding:3px 10px}
+.lead-code-badge{background:#F0F7FF;border:1px solid #C3DDF8;border-radius:10px;padding:.6rem .9rem;margin-bottom:.9rem;text-align:center;font-size:12px;color:var(--bl)}
+.lead-code-badge b{font-size:14px;letter-spacing:.05em}
+.notes-box{background:#fff;border:1px solid #E5E3DC;border-radius:var(--rl);padding:1rem;margin-bottom:1rem}
+.notes-box-title{font-size:13px;font-weight:700;margin-bottom:2px}
+.notes-box-sub{font-size:10.5px;color:var(--t3);margin-bottom:.6rem}
+.notes-textarea{width:100%;min-height:80px;border:1px solid var(--bo);border-radius:8px;padding:.6rem;font-family:inherit;font-size:16px;color:var(--tx);resize:vertical}
+.notes-print{display:none}
+.report-timestamp{font-size:9px;color:var(--t3);text-align:center;margin-top:.5rem}
+@media print{
+  .notes-box{border:1px solid var(--bo)}
+  .notes-textarea{display:none}
+  .notes-print{display:block;font-size:12px;line-height:1.7;white-space:pre-wrap;color:var(--tx);border-top:1px solid var(--bo);padding-top:.5rem;margin-top:.4rem}
+  .notes-print:empty{display:none}
+}
+/* Financial Gap */
+.fin-gap{background:var(--ca);border:1.5px solid var(--bo);border-radius:var(--rl);padding:1.1rem 1.25rem;margin-bottom:1rem;color:var(--tx)}
+.fin-gap-title{font-size:14px;font-weight:700;margin-bottom:2px;color:var(--tx)}
+.fin-gap-sub{font-size:10px;opacity:.7;margin-bottom:.75rem;color:var(--t3)}
+.fin-gap-rows{border-top:1px solid var(--bo);margin-bottom:.75rem}
+.fin-gap-msg{font-size:11px;opacity:.9;line-height:1.55;color:var(--gt);background:var(--gl);border:1px solid #FBBFA8;border-radius:var(--r);padding:.55rem .75rem}
+/* Follow-up question */
+.followup-box{background:var(--ca);border:1px solid var(--bo);border-radius:var(--rl);padding:1.1rem;margin-bottom:1rem}
+.followup-title{font-size:15px;font-weight:700;margin-bottom:3px}
+.followup-sub{font-size:12px;color:var(--t2);margin-bottom:.85rem}
+.followup-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
+.followup-opt{border:1.5px solid var(--bo);border-radius:var(--r);padding:.65rem .75rem;cursor:pointer;
+  display:flex;align-items:center;gap:7px;transition:all .15s;background:var(--bg)}
+.followup-opt:hover,.followup-opt.sel{border-color:var(--g);background:var(--gl)}
+.followup-opt.sel{box-shadow:0 0 0 2px rgba(232,82,42,.15)}
+.followup-icon{font-size:16px;flex-shrink:0}
+.followup-lbl{font-size:12px;font-weight:500;color:var(--tx);line-height:1.35}
+/* Share with 3 */
+.btn-share3{width:100%;padding:11px;background:#128C7E;color:#fff;border:none;border-radius:var(--r);
+  font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;display:flex;align-items:center;
+  justify-content:center;gap:6px;transition:background .15s}
+.btn-share3:hover{background:#0d7a6d}
+/* QR code */
+.qr-wrap{background:var(--ca);border:1px solid var(--bo);border-radius:var(--rl);padding:1rem;
+  text-align:center;margin-bottom:1rem}
+.qr-lbl{font-size:11px;color:var(--t2);margin-bottom:.6rem}
+.qr-sublbl{font-size:10px;color:var(--t3);margin-top:.5rem}
+.qr-fallback{padding:11px 14px;background:var(--g);color:#fff;border:none;border-radius:var(--r);font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;text-decoration:none;display:inline-block}
+body.pdf-export .no-print,body.pdf-export .cta-block,body.pdf-export .modal-overlay{display:none!important}
+body.pdf-export #app{padding:0}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+<div id="shell">
+  <div id="lang-bar">
+    <button id="lang-btn-ar" class="lang-btn lang-active" onclick="switchLang('ar')">العربية</button>
+    <button id="lang-btn-en" class="lang-btn" onclick="switchLang('en')">English</button>
+    <button id="lang-btn-ku" class="lang-btn" onclick="switchLang('ku')">کوردی</button>
+  </div>
+  <div class="hd">
+    <div class="lp" id="hd-badge">&#9679; تشخيص جاهزية العلامة التجارية</div>
+    <h1 id="hd-title">تشخيص جاهزية علامتك التجارية للنمو</h1>
+    <p id="hd-sub">مخصص للشركات الصغيرة والمتوسطة &nbsp;·&nbsp; كشف دقيق لمدى قوة هويتك ورسالتك وحضورك &nbsp;·&nbsp; تقرير فوري + خطة عمل</p>
+    <div class="pills">
+      <span class="pill" id="pill-q">40 سؤال</span>
+      <span class="pill" id="pill-s">10 محاور</span>
+      <span class="pill" id="pill-r">تقرير فوري مخصص</span>
+    </div>
+  </div>
+  <div id="app"></div>
+</div>
+<div class="modal-overlay" id="booking-modal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeBooking()">&times;</button>
+    <div class="modal-title" id="bk-title"></div>
+    <div class="modal-sub" id="bk-sub"></div>
+    <div><label class="bk-lbl" id="bk-lname"></label><input class="bk-fi" id="bk-name" type="text"/></div>
+    <div><label class="bk-lbl" id="bk-lcontact"></label><input class="bk-fi" id="bk-contact" type="text"/></div>
+    <div><label class="bk-lbl" id="bk-lmsg"></label><textarea class="bk-fi" id="bk-msg" rows="3" style="resize:none"></textarea></div>
+    <div class="bk-btns">
+      <button class="bk-wa"    onclick="sendWA()">&#128172; WhatsApp</button>
+      <button class="bk-email" onclick="sendEmail()">&#128231; Email</button>
+    </div>
+  </div>
+</div>
+<div class="modal-overlay" id="pdf-modal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closePDF()">&times;</button>
+    <div class="modal-title" id="pdf-title"></div>
+    <div id="pdf-inapp-warn" style="display:none;font-size:11px;line-height:1.6;background:#FFF4E5;border:1px solid #F5D8A8;color:#7A4E00;border-radius:8px;padding:.6rem .75rem;margin-bottom:.75rem"></div>
+    <div class="pdf-tip"     id="pdf-steps"></div>
+    <button class="btn-main" id="pdf-print-btn" onclick="doPrint()"></button>
+  </div>
+</div>
+<script>
+
+var L='ar', PAGE='info', CUR=0;
+function T3(ar,en,ku){ return L==='ku'?ku:(L==='ar'?ar:en); }
+var BIZ_SIZE='';
+var BIZ_SECTOR=-1;
+var ANS=[], CONF=[];
+var INFO={co:'',se:'',ci:'',pe:'',da:'',em:'',wa:''};
+var REPORT_NOTES='';
+var LEAD_CODE='';
+function genLeadCode(){
+  var chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  var s='';
+  for(var i=0;i<6;i++) s+=chars.charAt(Math.floor(Math.random()*chars.length));
+  return 'BR-'+s;
+}
+var SW={0:9,1:8,2:8,3:8,4:7,5:8,6:5,7:6,8:6,9:7};
+
+var TX={
+ar:{
+  lb:'English',
+  hdTitle:'تشخيص جاهزية علامتك التجارية للنمو',
+  hdSub:'مخصص للشركات الصغيرة والمتوسطة · كشف دقيق لمدى قوة هويتك ورسالتك وحضورك · تقرير فوري + خطة عمل',
+  pq:'40 سؤال', ps:'10 محاور', pr:'تقرير فوري مخصص',
+  badge:'Brand Readiness Checkup',
+  infoT:'معلومات الشركة',
+  lco:'اسم الشركة', lse:'القطاع / النشاط',
+  lci:'المدينة / الدولة', lpe:'اسم المسؤول', lda:'تاريخ التقييم',
+  startBtn:'ابدأ التشخيص &larr;',
+  prev:'السابق', next:'التالي', finish:'عرض النتيجة',
+  ofLbl:'من', unsure:'لست متأكداً من إجابتي',
+  secs:['الرؤية والتموضع','الهوية البصرية والمطبوعات','الحضور الرقمي والموقع','المحتوى والتفاعل العضوي','تجربة العميل والفعاليات','التسعير والقيمة المُدركة','الأدوات والتقنية','الولاء والجاهزية للنمو','توثيق دليل العلامة','الترويج والإعلانات'],
+  sLbls:['الرؤية والتموضع','الهوية والمطبوعات','الحضور الرقمي','المحتوى والتفاعل','تجربة العميل','التسعير والقيمة','الأدوات والتقنية','الولاء والنمو','دليل العلامة','الترويج والإعلانات'],
+  repTitle:'تقرير تشخيص جاهزية العلامة التجارية',
+  repSub:'سري — مخصص للشركة فقط',
+  byLbl:'أعدّه: Haval للعلامات التجارية',
+  flco:'الشركة', flse:'القطاع', flci:'الموقع', flpe:'المسؤول', flda:'التاريخ',
+  ovLbl:'نضج العلامة والحضور',
+  ex:'ممتاز', go:'جيد', fa:'متوسط', we:'يحتاج بناء',
+  exD:'علامتك التجارية قوية وجاهزة — التركيز الآن على تعزيز التمايز والتوسع في أسواق جديدة',
+  goD:'أساس جيد — أصلح أضعف محورين وستلاحظ فرقاً واضحاً في إدراك عملائك لعلامتك',
+  faD:'إمكانات حقيقية — ثغرات جوهرية في هويتك ورسالتك تحتاج معالجة قبل أي حملة توسعية',
+  weD:'أولوية البناء — علامتك التجارية لا تزال غير واضحة أو غير متسقة أمام جمهورك',
+  matLbl:'مستوى نضج العلامة', profLbl:'نمط إدارة العلامة',
+  lvls:{S:'مبتدئ', P:'محترف', E:'متقدم'},
+  mats:[
+    {n:'مرحلة الغموض',d:'لا هوية أو رسالة واضحة — العلامة تُدار بشكل عشوائي بلا خط واضح',c:'#A32D2D'},
+    {n:'مرحلة التأسيس',d:'أول محاولات لتحديد الهوية — بدون توثيق أو اتساق عبر القنوات',c:'#C07A00'},
+    {n:'مرحلة العناصر المتفرقة',d:'هوية وقنوات جزئية غير مترابطة — كل قناة بأسلوبها الخاص',c:'#BA7517'},
+    {n:'مرحلة التكامل',d:'هوية موحدة ورسالة واضحة — جاهزة لحملات نمو ممنهجة',c:'#1D9E75'},
+    {n:'مرحلة القيادة السوقية',d:'علامة ناضجة يتعرف عليها الجمهور بسهولة ويثق بها',c:'#185FA5'}
+  ],
+  profs:[
+    {n:'المرتجل بلا هوية',d:'يدير علامته بالشعور والمزاج اليومي — بلا دليل أو رسالة ثابتة',c:'#534AB7'},
+    {n:'صاحب الشعار فقط',d:'لديه شعار وألوان لكنها غير مستخدمة باتساق عبر القنوات',c:'#A32D2D'},
+    {n:'الحاضر الرقمي الجزئي',d:'حضور رقمي متقطع على بعض القنوات دون استراتيجية موحدة',c:'#185FA5'},
+    {n:'العلامة شبه الجاهزة',d:'هوية ورسالة واضحتان نسبياً — تحتاجان تسريع الانتشار والقياس',c:'#1D9E75'},
+    {n:'المتشتت بين القنوات',d:'يجرب قنوات كثيرة دون رسالة موحدة تربطها ببعضها',c:'#C07A00'}
+  ],
+  radarT:'خريطة جاهزية العلامة التجارية',
+  warnT:'تحذيرات عاجلة — تحتاج تدخل فوري',
+  rfT:'نقاط الضعف الحرجة', oppT:'فرص تحسين سريعة',
+  painT:'أبرز مشكلات علامتك الحالية', priT:'أولويات التحسين',
+  svcT:'الحلول الموصى بها لك', planT:'خطة تطبيق 90 يوماً',
+  stepsT:'الخطوات الفورية (الأسبوعان الأولان)',
+  p1m:'الشهر 1', p1t:'التوضيح والتأسيس', p1k:'تحديد الرؤية والتموضع + توحيد الهوية البصرية والمطبوعات',
+  p2m:'الشهر 2', p2t:'تفعيل الحضور', p2k:'بناء الحضور الرقمي + خطة محتوى وحملات + تجربة عميل متسقة',
+  p3m:'الشهر 3', p3t:'القياس والتوسع', p3k:'إطلاق ترويج وإعلانات مدفوعة + توثيق الدليل + جاهزية لحملات نمو أوسع',
+  dlBtn:'تحميل التقرير PDF', restartBtn:'تقييم جديد',
+  pNote:'اضغط Ctrl+P ثم اختر "Save as PDF" — أو زر الطباعة في المتصفح',
+  pA:'المجال', pI:'الأولوية', pAc:'الإجراء',
+  hi:'عالية 🔴', mi:'متوسطة 🟡', li:'منخفضة 🟢',
+  ctaTitle:'جاهز لتحويل هذا التشخيص إلى علامة تجارية تُحدث فرقاً فعلاً؟',
+  ctaSub:'احصل على استشارة مجانية مع Haval لمناقشة أنسب حل لك — هوية بصرية ومطبوعات، حضور رقمي، فعاليات، أو ترويج وإعلانات مع شريكنا المتخصص',
+  ctaBtn:'احجز استشارتك المجانية الآن',
+  ctaMsg:'سيتم التواصل معك قريبا!',
+  uncT:'محاور غير متأكد منها',
+  uncSub:'النتائج في هذه المحاور قد تحتاج مراجعة إضافية',
+  pkgT:'تحليل جاهزية العلامة التجارية', pkgR:'موصى به',
+  weakPfx:'أضعف 3 محاور: ',
+  sizeT:'ما حجم عملك؟',
+  sizeSub:'سيساعدنا في تخصيص التقرير لواقعك',
+  sizes:[
+    {id:'freelance',icon:'🧑‍💻',lbl:'مستقل / فريلانسر',sub:'تعمل بمفردك'},
+    {id:'startup',icon:'🚀',lbl:'شركة ناشئة',sub:'أقل من سنة أو في بداية التأسيس'},
+    {id:'small',icon:'🏪',lbl:'شركة صغيرة',sub:'1 إلى 15 موظف'},
+    {id:'medium',icon:'🏢',lbl:'شركة متوسطة',sub:'15 إلى 100 موظف'}
+  ],
+  sumTitle:'نتيجتك الكلية',
+  sumBench:'متوسط الشركات المشابهة في المنطقة',
+  sumDescMap:{
+    E:'علامتك ناضجة — ركز الآن على التمايز المتقدم والتوسع في أسواق جديدة',
+    P:'أساس جيد وإمكانات واضحة — أصلح أضعف محورين وستلاحظ فرقاً في إدراك عملائك',
+    S:'هناك فرص حقيقية للتحسين — لكن ثغرات جوهرية في هويتك ورسالتك تحتاج معالجة قبل أي حملة توسعية'
+  },
+  sumWeakLbl:'أضعف 3 محاور',
+  sumCTA:'احجز استشارة مجانية',
+  sumFull:'اطلع على التقرير الكامل',
+  sumShareBtn:'شارك ملخصك مع فريقك',
+  benchLbl:'مقارنة بالسوق',
+  benchAbove:'أعلى من المتوسط بـ',
+  benchBelow:'أقل من المتوسط بـ',
+  benchEqual:'عند متوسط السوق',
+  benchPts:'نقطة',
+  benchSrc:'* متوسط القطاع تقدير داخلي من الأداة، مبني على أنماط عامة من نضج العلامات التجارية في القطاعات المشابهة، وليس رقماً رسمياً دقيقاً لكل قطاع فرعي على حدة.',
+  timeLeft:'دقيقة تقريباً',
+  shareMsg:function(co,ov,w1,w2){
+    return 'اكملت تقييم جاهزية العلامة التجارية'+(co&&co!=='—'?' لـ '+co:'')+
+    '\nالنتيجة الكلية: '+ov+'% — '+(ov>=65?'متقدم':ov>=40?'محترف':'مبتدئ')+
+    '\nاضعف محورين: '+w1+' و '+w2+
+    '\nيمكنني مساعدتك في تحسين هذه النتائج — تواصل معي لاستشارة مجانية';
+  },
+  lbl:function(v){return v>=75?TX.ar.ex:v>=55?TX.ar.go:v>=35?TX.ar.fa:TX.ar.we}
+},
+en:{
+  lb:'کوردی',
+  hdTitle:'Brand Readiness Diagnosis for Growth',
+  hdSub:'Built for small and medium businesses · Precise assessment of your identity, message, and presence strength · Instant report + action plan',
+  pq:'40 Questions', ps:'10 Areas', pr:'Instant Custom Report',
+  badge:'Brand Readiness Checkup',
+  infoT:'Company Information',
+  lco:'Company Name', lse:'Industry / Activity',
+  lci:'City / Country', lpe:'Contact Name', lda:'Assessment Date',
+  startBtn:'Start Diagnosis &rarr;',
+  prev:'Previous', next:'Next', finish:'View Results',
+  ofLbl:'of', unsure:'Not sure about my answer',
+  secs:['Vision & Positioning','Visual Identity & Print Materials','Digital Presence & Website','Organic Content & Engagement','Customer Experience & Events','Pricing & Perceived Value','Brand Tools & Technology','Loyalty & Growth Readiness','Brand Guidelines Documentation','Promotion & Advertising'],
+  sLbls:['Vision & Positioning','Identity & Print','Digital Presence','Content & Engagement','Customer Experience','Pricing & Value','Tools & Tech','Loyalty & Growth','Brand Guidelines','Promotion & Ads'],
+  repTitle:'Brand Readiness Report',
+  repSub:'Confidential — For Company Use Only',
+  byLbl:'Prepared by: Haval Branding',
+  flco:'Company', flse:'Industry', flci:'Location', flpe:'Contact', flda:'Date',
+  ovLbl:'Brand & Presence Maturity',
+  ex:'Excellent', go:'Good', fa:'Average', we:'Needs Building',
+  exD:'Your brand is strong and ready — focus now on sharpening differentiation and expanding into new markets',
+  goD:'Good foundation — fix the weakest 2 areas and you will see a clear shift in how customers perceive your brand',
+  faD:'Real potential — core gaps in your identity and messaging need addressing before any growth campaign',
+  weD:'Building priority — your brand is still unclear or inconsistent in front of your audience',
+  matLbl:'Brand Maturity Level', profLbl:'Brand Management Profile',
+  lvls:{S:'Starter', P:'Professional', E:'Advanced'},
+  mats:[
+    {n:'Ambiguity Stage',d:'No clear identity or message — the brand is managed randomly with no direction',c:'#A32D2D'},
+    {n:'Foundation Stage',d:'First identity attempts — no documentation or consistency across channels',c:'#C07A00'},
+    {n:'Scattered Elements Stage',d:'Partial, disconnected identity and channels — each channel has its own style',c:'#BA7517'},
+    {n:'Integration Stage',d:'Unified identity and clear message — ready for systematic growth campaigns',c:'#1D9E75'},
+    {n:'Market Leadership Stage',d:'A mature brand the audience recognizes easily and trusts',c:'#185FA5'}
+  ],
+  profs:[
+    {n:'The Identity-less Improviser',d:'Runs the brand on daily mood and feeling — no guide or consistent message',c:'#534AB7'},
+    {n:'The Logo-Only Owner',d:'Has a logo and colors, but they are not used consistently across channels',c:'#A32D2D'},
+    {n:'The Partial Digital Presence',d:'Intermittent presence on some channels without a unified strategy',c:'#185FA5'},
+    {n:'The Near-Ready Brand',d:'Fairly clear identity and message — needs faster reach and measurement',c:'#1D9E75'},
+    {n:'The Scattered Channel Hopper',d:'Tries many channels with no unified message tying them together',c:'#C07A00'}
+  ],
+  radarT:'Brand Readiness Map',
+  warnT:'Urgent Warnings — Immediate Action Required',
+  rfT:'Critical Weaknesses', oppT:'Quick Improvement Opportunities',
+  painT:'Top Current Brand Pain Points', priT:'Improvement Priorities',
+  svcT:'Recommended Solutions for You', planT:'90-Day Implementation Plan',
+  stepsT:'Immediate Action Steps (First 2 Weeks)',
+  p1m:'Month 1', p1t:'Clarify & Establish', p1k:'Define vision & positioning + unify visual identity and print materials',
+  p2m:'Month 2', p2t:'Activate Presence', p2k:'Build digital presence + content & campaign plan + consistent customer experience',
+  p3m:'Month 3', p3t:'Measure & Scale', p3k:'Launch promotion and paid advertising + document guidelines + readiness for wider growth campaigns',
+  dlBtn:'Download PDF Report', restartBtn:'New Assessment',
+  pNote:'Press Ctrl+P then choose "Save as PDF" — or use browser print button',
+  pA:'Area', pI:'Priority', pAc:'Action',
+  hi:'High 🔴', mi:'Medium 🟡', li:'Low 🟢',
+  ctaTitle:'Ready to turn this diagnosis into a brand that actually makes a difference?',
+  ctaSub:'Get a free consultation with Haval to find the right solution — visual identity & print, digital presence, events, or promotion and advertising through our specialized partner',
+  ctaBtn:'Book Your Free Consultation Now',
+  ctaMsg:'We will contact you soon!',
+  uncT:'Uncertain Areas',
+  uncSub:'Results in these areas may need additional review',
+  pkgT:'Brand Readiness Analysis', pkgR:'Recommended',
+  weakPfx:'Weakest 3 areas: ',
+  sizeT:'What is your business size?',
+  sizeSub:'This helps us customize the report to your reality',
+  sizes:[
+    {id:'freelance',icon:'🧑‍💻',lbl:'Freelancer / Solo',sub:'You work alone'},
+    {id:'startup',icon:'🚀',lbl:'Startup',sub:'Less than 1 year or just starting'},
+    {id:'small',icon:'🏪',lbl:'Small Business',sub:'1 to 15 employees'},
+    {id:'medium',icon:'🏢',lbl:'Medium Business',sub:'15 to 100 employees'}
+  ],
+  sumTitle:'Your Overall Score',
+  sumBench:'Average for similar businesses in the region',
+  sumDescMap:{
+    E:'Your brand is mature — focus now on advanced differentiation and expansion into new markets',
+    P:'Good foundation with clear potential — fix the weakest 2 areas and you will notice a real shift in how customers perceive you',
+    S:'Real improvement opportunities exist — but core gaps in your identity and messaging need addressing before any growth campaign'
+  },
+  sumWeakLbl:'Weakest 3 Areas',
+  sumCTA:'Book a Free Consultation',
+  sumFull:'View Full Report',
+  sumShareBtn:'Share Summary with Your Team',
+  benchLbl:'Market Comparison',
+  benchAbove:'Above average by',
+  benchBelow:'Below average by',
+  benchEqual:'At market average',
+  benchPts:'points',
+  benchSrc:'* The sector average is an internal estimate by this tool, informed by general patterns of brand maturity in similar sectors — not an exact official figure for each specific sub-sector.',
+  timeLeft:'minutes remaining',
+  shareMsg:function(co,ov,w1,w2){
+    return 'Completed Brand Readiness Assessment'+(co&&co!=='—'?' for '+co:'')+
+    '\nOverall Score: '+ov+'% — '+(ov>=65?'Advanced':ov>=40?'Professional':'Starter')+
+    '\nWeakest 2 areas: '+w1+' and '+w2+
+    '\nI can help you improve these results — contact me for a free consultation';
+  },
+  lbl:function(v){return v>=75?TX.en.ex:v>=55?TX.en.go:v>=35?TX.en.fa:TX.en.we}
+},
+ku:{
+  lb:'العربية',
+  hdTitle:'پشکنینی ئامادەیی براندەکەت بۆ گەشەکردن',
+  hdSub:'تایبەتە بۆ بزنسە بچووک و ناوەندییەکان · هەڵسەنگاندنێکی وردی هێزی ناسنامە، پەیام و بوونی براندەکەت · ڕاپۆرتی خێرا + پلانی کار',
+  pq:'٤٠ پرسیار', ps:'١٠ بەش', pr:'ڕاپۆرتی خێرای تایبەت',
+  badge:'Brand Readiness Checkup',
+  infoT:'زانیاری کۆمپانیا',
+  lco:'ناوی کۆمپانیا', lse:'بواری کار',
+  lci:'شار / وڵات', lpe:'ناوی بەرپرس', lda:'بەرواری هەڵسەنگاندن',
+  startBtn:'دەستپێکردنی پشکنین &larr;',
+  prev:'پێشوو', next:'دواتر', finish:'بینینی ئەنجام',
+  ofLbl:'لە', unsure:'دڵنیا نیم لە وەڵامەکەم',
+  secs:['ڕوانگە و شوێنی بازاڕ','ناسنامەی بینراو و چاپکراوەکان','بوونی دیجیتاڵی و ماڵپەڕ','ناوەڕۆک و کارلێککردنی سروشتی','ئەزموونی کڕیار و چالاکییەکان','نرخنان و بەهای هەستپێکراو','ئامراز و تەکنەلۆجیا','دڵسۆزی و ئامادەیی بۆ گەشەکردن','دۆکیومێنتکردنی ڕێبەری براند','بانگهێشت و ڕیکلام'],
+  sLbls:['ڕوانگە و شوێن','ناسنامە و چاپ','بوونی دیجیتاڵی','ناوەڕۆک و کارلێک','ئەزموونی کڕیار','نرخنان و بەها','ئامراز و تەکنەلۆجیا','دڵسۆزی و گەشە','ڕێبەری براند','بانگهێشت و ڕیکلام'],
+  repTitle:'ڕاپۆرتی پشکنینی ئامادەیی براند',
+  repSub:'نهێنی — تایبەت بە کۆمپانیاکە',
+  byLbl:'ئامادەکراوە لەلایەن: Haval بۆ براندسازی',
+  flco:'کۆمپانیا', flse:'بوار', flci:'شوێن', flpe:'بەرپرس', flda:'بەروار',
+  ovLbl:'گەشەسەندنی براند و بوون',
+  ex:'نایاب', go:'باش', fa:'مامناوەند', we:'پێویستی بە بنیاتنانە',
+  exD:'براندەکەت بەهێز و ئامادەیە — ئێستا سەرنج بدە بە جیاوازکردنەوەی پێشکەوتوو و فراوانبوون بۆ بازاڕی نوێ',
+  goD:'بناغەیەکی باش هەیە — ئەو دوو بەشە لاوازە چارەسەر بکە و جیاوازییەکی ڕوون لە بۆچوونی کڕیارەکانت دەبینیت',
+  faD:'توانای ڕاستەقینە هەیە — کێشەی بنەڕەتی لە ناسنامە و پەیامەکەت هەیە کە پێویستە پێش هەر کەمپینێکی گەشەکردن چارەسەر بکرێت',
+  weD:'گرنگترین شت بنیاتنانە — براندەکەت هێشتا ڕوون و یەکگرتوو نییە لەبەردەم بینەرەکانت',
+  matLbl:'ئاستی گەشەسەندنی براند', profLbl:'شێوازی بەڕێوەبردنی براند',
+  lvls:{S:'دەستپێکەر', P:'پیشەیی', E:'پێشکەوتوو'},
+  mats:[
+    {n:'قۆناغی تێکچوونی ڕوونی',d:'هیچ ناسنامە یان پەیامێکی ڕوون نییە — براندەکە بەبێ ئاراستەیەکی دیاریکراو بەڕێوە دەچێت',c:'#A32D2D'},
+    {n:'قۆناغی دامەزراندن',d:'یەکەم هەوڵەکان بۆ دیاریکردنی ناسنامە — بەبێ دۆکیومێنت یان یەکگرتوویی لە نێوان کەناڵەکان',c:'#C07A00'},
+    {n:'قۆناغی پارچە پەرتەوازەکان',d:'ناسنامە و کەناڵی بەشی — هەر کەناڵێک شێوازی خۆی هەیە بەبێ پەیوەندی',c:'#BA7517'},
+    {n:'قۆناغی یەکگرتوویی',d:'ناسنامەیەکی یەکگرتوو و پەیامێکی ڕوون — ئامادەیە بۆ کەمپینی گەشەکردنی سیستەمی',c:'#1D9E75'},
+    {n:'قۆناغی سەرکردایەتی بازاڕ',d:'براندێکی گەشەسەندوو کە بینەران بە ئاسانی دەیناسنەوە و متمانەی پێدەکەن',c:'#185FA5'}
+  ],
+  profs:[
+    {n:'خۆڕسک بەبێ ناسنامە',d:'براندەکەی بە هەست و کەیفیەتی ڕۆژانە بەڕێوە دەبات — بەبێ ڕێبەر یان پەیامێکی جێگیر',c:'#534AB7'},
+    {n:'تەنها خاوەنی لۆگۆیە',d:'لۆگۆ و ڕەنگی هەیە بەڵام بە یەکگرتوویی لە کەناڵەکان بەکار نایانهێنێت',c:'#A32D2D'},
+    {n:'بوونی دیجیتاڵی نیوەکارە',d:'بوونێکی بەشی هەیە لەسەر هەندێک کەناڵ بەبێ ستراتیژیەکی یەکگرتوو',c:'#185FA5'},
+    {n:'براندی نزیک لە ئامادەبوون',d:'ناسنامە و پەیامێکی نسبەتاً ڕوون هەیە — پێویستی بە خێراکردنی بڵاوبوونەوە و پێوانە هەیە',c:'#1D9E75'},
+    {n:'باڵاوکراو بەسەر کەناڵەکاندا',d:'زۆر کەناڵ تاقی دەکاتەوە بەبێ پەیامێکی یەکگرتوو کە پەیوەستیان بکات',c:'#C07A00'}
+  ],
+  radarT:'نەخشەی ئامادەیی براند',
+  warnT:'ئاگاداری خێرا — پێویستی بە دەستکاریی خێرا هەیە',
+  rfT:'لاوازییە گرنگەکان', oppT:'دەرفەتی باشترکردنی خێرا',
+  painT:'گرنگترین کێشەکانی براندەکەت ئێستا', priT:'ڕیزبەندی باشترکردن',
+  svcT:'چارەسەرە پێشنیارکراوەکان بۆت', planT:'پلانی جێبەجێکردنی ٩٠ ڕۆژ',
+  stepsT:'هەنگاوە خێراکان (دوو هەفتەی یەکەم)',
+  p1m:'مانگی ١', p1t:'ڕوونکردنەوە و دامەزراندن', p1k:'دیاریکردنی ڕوانگە و شوێنی بازاڕ + یەکگرتنی ناسنامەی بینراو و چاپکراوەکان',
+  p2m:'مانگی ٢', p2t:'چالاککردنی بوون', p2k:'بنیاتنانی بوونی دیجیتاڵی + پلانی ناوەڕۆک و کەمپین + ئەزموونی کڕیاری یەکگرتوو',
+  p3m:'مانگی ٣', p3t:'پێوانە و فراوانبوون', p3k:'دەستپێکردنی بانگهێشت و ڕیکلامی پارەدراو + دۆکیومێنتکردنی ڕێبەر + ئامادەیی بۆ کەمپینی فراوانتری گەشەکردن',
+  dlBtn:'داگرتنی ڕاپۆرتی PDF', restartBtn:'هەڵسەنگاندنی نوێ',
+  pNote:'کرتە لە Ctrl+P بکە پاشان "Save as PDF" هەڵبژێرە — یان دوگمەی چاپکردنی وێبگەڕەکەت بەکاربهێنە',
+  pA:'بوار', pI:'ڕیزبەندی', pAc:'کار',
+  hi:'بەرز 🔴', mi:'مامناوەند 🟡', li:'نزم 🟢',
+  ctaTitle:'ئامادەیت ئەم پشکنینە بکەیت بە براندێک کە ڕاستەقینە جیاوازی دروست دەکات؟',
+  ctaSub:'ڕاوێژکاریەکی بەخۆڕایی لەگەڵ Haval وەربگرە بۆ گفتوگۆکردنی باشترین چارەسەر بۆت — ناسنامەی بینراو و چاپ، بوونی دیجیتاڵی، چالاکییەکان، یان بانگهێشت و ڕیکلام لەگەڵ هاوبەشە تایبەتمەندەکەمان',
+  ctaBtn:'ڕاوێژکارییە بەخۆڕاکەت هەر ئێستا حیجاز بکە',
+  ctaMsg:'بەم زووانە پەیوەندیت پێوە دەکرێت!',
+  uncT:'بەشە دڵنیانەبووەکان',
+  uncSub:'ئەنجامەکان لەم بەشانەدا پێویستیان بە پێداچوونەوەی زیاتر هەیە',
+  pkgT:'شیکاری ئامادەیی براند', pkgR:'پێشنیارکراو',
+  weakPfx:'لاوازترین ٣ بەش: ',
+  sizeT:'قەبارەی بزنسەکەت چۆنە؟',
+  sizeSub:'ئەمە یارمەتیمان دەدات ڕاپۆرتەکە بگونجێنین لەگەڵ ڕاستیی بزنسەکەت',
+  sizes:[
+    {id:'freelance',icon:'🧑‍💻',lbl:'کارمەندی سەربەخۆ',sub:'بە تەنها کار دەکەیت'},
+    {id:'startup',icon:'🚀',lbl:'کۆمپانیای دەستپێک',sub:'کەمتر لە ساڵێک یان لە قۆناغی دامەزراندندایە'},
+    {id:'small',icon:'🏪',lbl:'کۆمپانیای بچووک',sub:'١ بۆ ١٥ کارمەند'},
+    {id:'medium',icon:'🏢',lbl:'کۆمپانیای ناوەند',sub:'١٥ بۆ ١٠٠ کارمەند'}
+  ],
+  sumTitle:'ئەنجامی گشتیت',
+  sumBench:'مامناوەندی کۆمپانیا هاوشێوەکان لە هەرێمەکە',
+  sumDescMap:{
+    E:'براندەکەت گەشەسەندووە — ئێستا سەرنج بدە بە جیاوازکردنەوەی پێشکەوتوو و فراوانبوون بۆ بازاڕی نوێ',
+    P:'بناغەیەکی باش و توانای ڕوون هەیە — ئەو دوو بەشە لاوازە چارەسەر بکە و جیاوازییەکی ڕاستەقینە لە بۆچوونی کڕیارەکانت دەبینیت',
+    S:'دەرفەتی ڕاستەقینەی باشترکردن هەیە — بەڵام کێشەی بنەڕەتی لە ناسنامە و پەیامەکەت هەیە کە پێویستە پێش هەر کەمپینێکی گەشەکردن چارەسەر بکرێت'
+  },
+  sumWeakLbl:'لاوازترین ٣ بەش',
+  sumCTA:'ڕاوێژکاریەکی بەخۆڕایی حیجاز بکە',
+  sumFull:'سەیری ڕاپۆرتی تەواو بکە',
+  sumShareBtn:'کورتەکەت لەگەڵ تیمەکەت هاوبەش بکە',
+  benchLbl:'بەراوردکردن لەگەڵ بازاڕ',
+  benchAbove:'بەرزتر لە مامناوەند بە',
+  benchBelow:'نزمتر لە مامناوەند بە',
+  benchEqual:'لە ئاستی مامناوەندی بازاڕدایە',
+  benchPts:'خاڵ',
+  benchSrc:'* مامناوەندی بوارەکە خەمڵاندنێکی ناوخۆیی ئەم ئامرازەیە، بەپێی شێوازی گشتی گەشەسەندنی براند لە بوارە هاوشێوەکان، نەک ژمارەیەکی فەرمی و وردی هەر لقێکی بوار.',
+  timeLeft:'خولەک ماوە',
+  shareMsg:function(co,ov,w1,w2){
+    return 'هەڵسەنگاندنی ئامادەیی براندم تەواو کرد'+(co&&co!=='—'?' بۆ '+co:'')+
+    '\nئەنجامی گشتی: '+ov+'% — '+(ov>=65?'پێشکەوتوو':ov>=40?'پیشەیی':'دەستپێکەر')+
+    '\nلاوازترین دوو بەش: '+w1+' و '+w2+
+    '\nدەتوانم یارمەتیت بدەم بۆ باشترکردنی ئەم ئەنجامانە — پەیوەندیم پێوە بکە بۆ ڕاوێژکاریەکی بەخۆڕایی';
+  },
+  lbl:function(v){return v>=75?TX.ku.ex:v>=55?TX.ku.go:v>=35?TX.ku.fa:TX.ku.we}
+}
+};
+var SECTORS_AR=['العقارات والتطوير العقاري','المقاولات والبناء','إدارة المرافق والأملاك','التصميم الداخلي والديكور','تجارة التجزئة والمحلات','تجارة الجملة والتوزيع','المطاعم والمقاهي','الأغذية والمشروبات','الأجهزة الإلكترونية والتقنية','الملابس والأزياء','قطع غيار وخدمات السيارات','محطات الوقود والخدمات','تطوير البرمجيات والتطبيقات','الأمن السيبراني','حلول السحابة والبنية التحتية','التسويق الرقمي والإعلانات','تصميم المواقع والجرافيك','الذكاء الاصطناعي وتحليل البيانات','الاستشارات الإدارية والأعمال','التدريب والتطوير البشري','المحاسبة والمراجعة المالية','الخدمات القانونية والمحاماة','الترجمة والخدمات اللغوية','الموارد البشرية والتوظيف','العيادات والخدمات الطبية','الصيدليات ومستلزمات طبية','اللياقة البدنية والأندية الرياضية','مراكز التجميل والعناية بالبشرة','العلاج النفسي والإرشاد','التغذية وصحة الجسم','المدارس والمؤسسات التعليمية','مراكز التدريب والدورات','التعليم الإلكتروني والمنصات','مراكز تعليم اللغات','دور النشر والمحتوى المكتوب','الإنتاج الإعلامي والمحتوى','نقل البضائع والشحن','خدمات التوصيل واللوجستيات','تأجير السيارات والمركبات','وكالات السياحة والسفر','الفنادق والشقق الفندقية','تنظيم الفعاليات والمؤتمرات','تصوير المناسبات والأعراس','خدمات الضيافة والكاترينج','الصناعة التحويلية والتصنيع','الزراعة وإنتاج الأغذية','البترول والطاقة التقليدية','الطاقة المتجددة والبيئة','النظافة والتنظيف المنزلي','الصيانة والتصليح المنزلي','خدمات الأمن والحراسة','رعاية الأطفال وكبار السن','خدمات الحيوانات الأليفة','الخياطة والأعمال اليدوية','الخدمات المالية والاستثمار','التأمين','الوساطة التجارية','الإعلانات والعلاقات العامة','المؤثرون وصناع المحتوى','الاستوديوهات الإبداعية والتصميم'];
+var SECTORS_EN=['Real Estate & Property Development','Construction & Contracting','Property Management & Facilities','Interior Design & Decoration','Retail & Shops','Wholesale & Distribution','Restaurants & Cafes','Food & Beverages','Electronics & Technology Retail','Fashion & Clothing','Auto Parts & Car Services','Fuel Stations & Auto Services','Software & App Development','Cybersecurity','Cloud & IT Infrastructure','Digital Marketing & Advertising','Web Design & Graphic Design','AI & Data Analytics','Management & Business Consulting','Training & Human Development','Accounting & Financial Auditing','Legal Services & Law Firms','Translation & Language Services','HR & Recruitment','Clinics & Medical Services','Pharmacies & Medical Supplies','Fitness & Sports Clubs','Beauty & Skincare Centers','Counseling & Therapy','Nutrition & Body Health','Schools & Educational Institutions','Training Centers & Courses','E-Learning & Online Platforms','Language Learning Centers','Publishing & Written Content','Media Production & Content','Freight & Shipping','Delivery & Logistics Services','Car & Vehicle Rental','Travel & Tourism Agencies','Hotels & Serviced Apartments','Events & Conference Management','Photography & Occasions Filming','Catering & Hospitality Services','Manufacturing & Processing','Agriculture & Food Production','Oil & Conventional Energy','Renewable Energy & Environment','Cleaning & Home Services','Home Maintenance & Repair','Security & Guard Services','Childcare & Elderly Care','Pet Services & Veterinary','Tailoring & Handicrafts','Financial Services & Investment','Insurance','Trade Brokerage','Advertising & Public Relations','Influencers & Content Creators','Creative Studios & Design'];
+var SECTORS_KU=['گەڕان و بازرگانی خانووبەرە','دروستکردن و پیمانکاری','بەڕێوەبردنی خانووبەرە و خزمەتگوزاری','دیزاینی ناوەوە و ڕازاندنەوە','فرۆشتنی وردە و دوکان','فرۆشتنی کۆ و دابەشکردن','چێشتخانە و کافێ','خواردن و خواردنەوە','ئامێری ئەلیکترۆنی و تەکنەلۆجیا','جلوبەرگ و مۆدێل','پارچە ئۆتۆمبێل و خزمەتگوزاری','پۆمپەی سوتەمەنی و خزمەتگوزاری','گەشەپێدانی نەرمەکاڵا و ئەپ','ئاسایشی سایبەری','چارەسەری هەور و ژێرخانی IT','بازاڕگەری دیجیتاڵی و ڕیکلام','دیزاینی ماڵپەڕ و گرافیک','زیرەکی دەستکرد و شیکاری داتا','ڕاوێژکاری بەڕێوەبردن و بزنس','ڕاهێنان و گەشەپێدانی مرۆیی','ژمێریاری و پشکنینی دارایی','خزمەتگوزاری یاسایی و پارێزەری','وەرگێڕان و خزمەتگوزاری زمانەوانی','سەرچاوەی مرۆیی و دامەزراندن','نۆژەنخانە و خزمەتگوزاری پزیشکی','دەرمانخانە و پێداویستی پزیشکی','لەشجوانی و یانەی وەرزشی','ناوەندی جوانی و چاودێری پێست','ڕاوێژکاری دەروونی','خۆراک و تەندروستی جەستە','قوتابخانە و دامودەزگای پەروەردەیی','ناوەندی ڕاهێنان و کۆرس','فێربوونی ئەلیکترۆنی و پلاتفۆرم','ناوەندی فێربوونی زمان','بڵاوکردنەوە و ناوەڕۆکی نووسراو','بەرهەمهێنانی میدیا و ناوەڕۆک','گواستنەوەی کاڵا و بارهەڵگرتن','خزمەتگوزاری گەیاندن و لۆجستیک','کرێی ئۆتۆمبێل و ئامێر','ئاژانسی گەشتیاری و گەڕان','هۆتێل و شوقەی هۆتێلی','ڕێکخستنی چالاکی و کۆنفرانس','وێنەگرتنی بۆنە و زەماوەند','خزمەتگوزاری میوانداری و کاتەرینگ','پیشەسازی گۆڕانکاری و بەرهەمهێنان','کشتوکاڵ و بەرهەمهێنانی خۆراک','نەوت و وزەی ئاسایی','وزەی نوێبوونەوە و ژینگە','خاوێنکردنەوە و خزمەتگوزاری ماڵ','چاککردنەوە و چاودێری ماڵ','خزمەتگوزاری ئاسایش و پاسەوانی','چاودێری منداڵ و پیرەکان','خزمەتگوزاری ئاژەڵی ماڵی','دۆزینەوە و کاری دەستی','خزمەتگوزاری دارایی و وەبەرهێنان','بیمە','ناوبژیوانی بازرگانی','ڕیکلام و پەیوەندییە گشتییەکان','کاریگەرکار و بەرهەمهێنەری ناوەڕۆک','ستۆدیۆی داهێنەرانە و دیزاین'];
+var SECTOR_BENCH={0:38,1:34,2:37,3:40,4:42,5:39,6:41,7:40,8:44,9:43,10:36,11:33,12:55,13:52,14:51,15:53,16:50,17:54,18:47,19:46,20:44,21:42,22:41,23:45,24:40,25:38,26:43,27:45,28:42,29:44,30:41,31:44,32:49,33:43,34:40,35:47,36:35,37:38,38:40,39:41,40:42,41:40,42:38,43:37,44:33,45:30,46:35,47:40,48:30,49:31,50:29,51:32,52:35,53:28,54:46,55:43,56:41,57:49,58:51,59:48};
+
+var HINTS=[
+{ar:'قياس مدى وجود رسالة واضحة ومكتوبة للعلامة.',en:'Measure whether a clear, written brand mission exists.',ku:'پێوانەکردنی بوونی پەیامێکی ڕوون و نووسراو بۆ براند.'},
+{ar:'قياس وجود جملة تموضع واضحة ومستخدمة.',en:'Measure whether a clear, used positioning statement exists.',ku:'پێوانەکردنی بوونی ڕستەیەکی شوێنداری ڕوون و بەکارهاتوو.'},
+{ar:'قياس وضوح سبب اختيار العملاء لك دون المنافس.',en:'Measure clarity of why customers choose you over a competitor.',ku:'پێوانەکردنی ڕوونی هۆکاری هەڵبژاردنی کڕیار بۆت لە جیاتی ڕکابەر.'},
+{ar:'قياس مدى تحديد وتطبيق القيم الأساسية.',en:'Measure whether core values are defined and applied.',ku:'پێوانەکردنی دیاریکردن و جێبەجێکردنی بەهای بنەڕەتی.'},
+{ar:'قياس مدى احترافية الشعار الحالي.',en:'Measure the professionalism of the current logo.',ku:'پێوانەکردنی پیشەیی بوونی لۆگۆی ئێستا.'},
+{ar:'قياس اتساق الألوان والخطوط عبر القنوات.',en:'Measure color and font consistency across channels.',ku:'پێوانەکردنی یەکگرتوویی ڕەنگ و فۆنت لە کەناڵەکاندا.'},
+{ar:'قياس مدى مطابقة المطبوعات التسويقية للهوية البصرية.',en:'Measure how well printed materials match the visual identity.',ku:'پێوانەکردنی گونجاوی چاپکراوە بازرگانییەکان لەگەڵ ناسنامەی بینراو.'},
+{ar:'قياس جودة واتساق المحتوى المرئي.',en:'Measure the quality and consistency of visual content.',ku:'پێوانەکردنی کوالیتی و یەکگرتوویی ناوەڕۆکی بینراو.'},
+{ar:'قياس مدى احترافية الموقع الإلكتروني وتمثيله للهوية.',en:'Measure how professionally the website represents the identity.',ku:'پێوانەکردنی پیشەیی بوونی ماڵپەڕ و نیشاندانی ناسنامەکە.'},
+{ar:'قياس مدى نشاط حسابات التواصل الاجتماعي.',en:'Measure how active the social media accounts are.',ku:'پێوانەکردنی چالاکی هەژمارەکانی میدیای کۆمەڵایەتی.'},
+{ar:'قياس عدد وجودة التقييمات المتاحة.',en:'Measure the number and quality of available reviews.',ku:'پێوانەکردنی ژمارە و کوالیتی هەڵسەنگاندنە بەردەستەکان.'},
+{ar:'قياس مدى الظهور في نتائج محركات البحث.',en:'Measure visibility in search engine results.',ku:'پێوانەکردنی دەرکەوتن لە ئەنجامەکانی گەڕانی ئینتەرنێت.'},
+{ar:'قياس وجود خطة محتوى شهرية موثقة.',en:'Measure whether a documented monthly content plan exists.',ku:'پێوانەکردنی بوونی پلانێکی ناوەڕۆکی مانگانەی دۆکیومێنتکراو.'},
+{ar:'قياس معرفة أفضل أنواع المحتوى أداءً من حيث التفاعل.',en:'Measure knowledge of which content type performs best for engagement.',ku:'پێوانەکردنی زانینی باشترین جۆرە ناوەڕۆک لە ڕووی کارلێکەوە.'},
+{ar:'قياس سرعة الرد على تعليقات ورسائل العملاء.',en:'Measure speed of response to customer comments and messages.',ku:'پێوانەکردنی خێرایی وەڵامدانەوە بۆ کۆمێنت و پەیامی کڕیار.'},
+{ar:'قياس مدى ارتباط الحملات برسالة العلامة.',en:'Measure how well campaigns are tied to the brand message.',ku:'پێوانەکردنی پەیوەندی کەمپینەکان بە پەیامی براندەوە.'},
+{ar:'قياس اتساق تجربة العميل عبر مراحل التعامل.',en:'Measure consistency of customer experience across touchpoints.',ku:'پێوانەکردنی یەکگرتوویی ئەزموونی کڕیار لە قۆناغەکانی مامەڵەدا.'},
+{ar:'قياس وجود بروتوكول تعامل موثق يعكس العلامة.',en:'Measure whether a documented, brand-reflecting service protocol exists.',ku:'پێوانەکردنی بوونی پرۆتۆکۆلێکی دۆکیومێنتکراو کە ناسنامەکە نیشان بدات.'},
+{ar:'قياس مدى الاستفادة من الفعاليات والحضور الميداني لتعزيز العلامة.',en:'Measure how well events and on-ground presence are used to reinforce the brand.',ku:'پێوانەکردنی سوودوەرگرتن لە چالاکی و بوونی مەیدانی بۆ بەهێزکردنی براند.'},
+{ar:'قياس جودة التعامل مع شكاوى العملاء.',en:'Measure the quality of customer complaint handling.',ku:'پێوانەکردنی کوالیتی مامەڵەکردن لەگەڵ سکاڵای کڕیار.'},
+{ar:'قياس مدى إدراك العملاء للقيمة مقابل السعر.',en:'Measure how well customers perceive value relative to price.',ku:'پێوانەکردنی تێگەیشتنی کڕیار لە بەها بەراورد بە نرخ.'},
+{ar:'قياس القدرة على رفع الأسعار دون خسارة عملاء.',en:'Measure ability to raise prices without losing customers.',ku:'پێوانەکردنی توانای بەرزکردنەوەی نرخ بەبێ لەدەستدانی کڕیار.'},
+{ar:'قياس مدى إدراك العلامة كخيار مميز.',en:'Measure how much the brand is perceived as a premium choice.',ku:'پێوانەکردنی چۆنیەتی بینینی براند وەک هەڵبژاردنێکی تایبەت.'},
+{ar:'قياس وضوح سبب التسعير الأعلى في التسويق.',en:'Measure clarity of the higher-price rationale in marketing.',ku:'پێوانەکردنی ڕوونی هۆکاری نرخی بەرزتر لە بازاڕگەریدا.'},
+{ar:'قياس استخدام قوالب موحدة لإنتاج المحتوى.',en:'Measure use of unified templates for content production.',ku:'پێوانەکردنی بەکارهێنانی قاڵبی یەکگرتوو بۆ بەرهەمهێنانی ناوەڕۆک.'},
+{ar:'قياس استخدام أدوات جدولة المحتوى.',en:'Measure use of content scheduling tools.',ku:'پێوانەکردنی بەکارهێنانی ئامرازی خشتەکردنی ناوەڕۆک.'},
+{ar:'قياس مدى تنظيم بيانات العلامة.',en:'Measure how well brand data is organized.',ku:'پێوانەکردنی ڕێکخستنی داتای براند.'},
+{ar:'قياس مدى استخدام الذكاء الاصطناعي في إنتاج المحتوى.',en:'Measure use of AI in content production.',ku:'پێوانەکردنی بەکارهێنانی زیرەکی دەستکرد لە بەرهەمهێنانی ناوەڕۆکدا.'},
+{ar:'قياس مدى وجود ولاء واضح للعلامة.',en:'Measure whether clear brand loyalty exists.',ku:'پێوانەکردنی بوونی دڵسۆزیێکی ڕوون بۆ براند.'},
+{ar:'قياس مدى تخصيص ميزانية لتطوير العلامة.',en:'Measure whether a brand-development budget has been set.',ku:'پێوانەکردنی تەرخانکردنی بودجە بۆ گەشەپێدانی براند.'},
+{ar:'قياس مدى الاستعداد للاستثمار في إدارة احترافية للعلامة.',en:'Measure readiness to invest in professional brand management.',ku:'پێوانەکردنی ئامادەیی بۆ وەبەرهێنان لە بەڕێوەبردنی پیشەیی براند.'},
+{ar:'قياس مدى توصية العملاء الحاليين للعلامة.',en:'Measure how much current customers refer the brand.',ku:'پێوانەکردنی ئاستی پێشنیارکردنی کڕیارە ئێستاکان بۆ براند.'},
+{ar:'قياس وجود دليل علامة تجارية مكتوب.',en:'Measure whether a written brand guide exists.',ku:'پێوانەکردنی بوونی ڕێبەرێکی نووسراوی براند.'},
+{ar:'قياس مدى توحيد قوالب المحتوى وفق الهوية.',en:'Measure how unified content templates are with the identity.',ku:'پێوانەکردنی یەکگرتوویی قاڵبی ناوەڕۆک لەگەڵ ناسنامەکە.'},
+{ar:'قياس مدى استقلال معرفة الهوية عن شخص واحد.',en:'Measure how independent brand-identity knowledge is from one person.',ku:'پێوانەکردنی سەربەخۆیی زانیاری ناسنامە لە یەک کەس.'},
+{ar:'قياس مدى تنظيم ملفات الهوية رقمياً.',en:'Measure how well identity files are organized digitally.',ku:'پێوانەکردنی ڕێکخستنی دیجیتاڵی فایلەکانی ناسنامە.'},
+{ar:'قياس مدى استخدام الإعلانات المدفوعة الرقمية.',en:'Measure use of paid digital advertising.',ku:'پێوانەکردنی بەکارهێنانی ڕیکلامی پارەدراوی دیجیتاڵی.'},
+{ar:'قياس مدى استخدام الإعلانات التقليدية لدعم الحضور المحلي.',en:'Measure use of traditional advertising to support local presence.',ku:'پێوانەکردنی بەکارهێنانی ڕیکلامی نەریتی بۆ پشتگیری بوونی ناوخۆیی.'},
+{ar:'قياس مدى استخدام العروض الترويجية لتحفيز الشراء.',en:'Measure use of promotional offers to drive purchases.',ku:'پێوانەکردنی بەکارهێنانی پێشنیاری بازرگانی بۆ هاندانی کڕین.'},
+{ar:'قياس مدى معرفة أفضل قناة إعلانية من حيث العائد.',en:'Measure knowledge of the best-performing ad channel by ROI.',ku:'پێوانەکردنی زانینی باشترین کەناڵی ڕیکلامی لە ڕووی گەڕانەوەوە.'}]
+
+
+var QS=
+[
+/* ═══ S0: الرؤية والتموضع (Vision & Positioning) 0-3 ═══ */
+{s:0,ar:{q:'هل لدى شركتك رسالة واضحة ومكتوبة تشرح لماذا توجد ولمن تقدم خدماتها؟',o:['لا توجد رسالة مكتوبة إطلاقاً','فكرة عامة في ذهني لكن غير مكتوبة','رسالة مكتوبة لكن غير مستخدمة فعلياً','نعم — رسالة واضحة ومكتوبة يعرفها كل الفريق']},en:{q:'Does your company have a clear, written mission explaining why it exists and who it serves?',o:['No written mission at all','A general idea in my head, not written','A written mission that isn\'t actually used','Yes — a clear written mission the whole team knows']},ku:{q:'ئایا کۆمپانیاکەت پەیامێکی ڕوون و نووسراوی هەیە کە ڕوون بکاتەوە بۆچی بوونی هەیە و خزمەت بە کێ دەکات؟',o:['هیچ پەیامێکی نووسراو بوونی نییە','بیرۆکەیەکی گشتی لە مێشکمدایە بەڵام نووسراو نییە','پەیامێکی نووسراو هەیە بەڵام لە ڕاستیدا بەکارناهێنرێت','بەڵێ — پەیامێکی ڕوون و نووسراو هەیە کە هەموو تیمەکە دەیزانن']}},
+{s:0,ar:{q:'هل لديك جملة تموضع واضحة تحدد مكانك مقارنة بالمنافسين؟',o:['لا توجد جملة تموضع','فكرة عامة غير مصاغة','صياغة أولية غير مستخدمة','نعم — جملة واضحة تُستخدم في كل تواصل']},en:{q:'Do you have a clear positioning statement defining your place relative to competitors?',o:['No positioning statement','A general, unphrased idea','An initial phrasing that isn\'t used','Yes — a clear statement used in every communication']},ku:{q:'ئایا ڕستەیەکی ڕوونت هەیە کە شوێنت لە بازاڕ بەراورد بە ڕکابەرەکان دیاری بکات؟',o:['هیچ ڕستەیەکی شوێنداری بوونی نییە','بیرۆکەیەکی گشتی بەبێ دەربڕین','دەربڕینێکی سەرەتایی بەڵام بەکارنەهاتووە','بەڵێ — ڕستەیەکی ڕوون کە لە هەموو پەیوەندییەک بەکاردێت']}},
+{s:0,ar:{q:'هل يستطيع عميلك أن يشرح لماذا اختارك أنت تحديداً وليس منافسك؟',o:['لا — القرار غالباً عشوائي أو بالسعر فقط','سبب غامض غير واضح','سبب معقول أحياناً','نعم — سبب واضح ومتكرر يذكره العملاء']},en:{q:'Can your customer explain why they chose you specifically and not a competitor?',o:['No — the decision is usually random or price-only','A vague, unclear reason','A reasonable reason sometimes','Yes — a clear, recurring reason customers mention']},ku:{q:'ئایا کڕیارەکەت دەتوانێت ڕوون بکاتەوە بۆچی تایبەت تۆی هەڵبژاردووە نەک ڕکابەرەکەت؟',o:['نەخێر — بڕیارەکە زۆرجار هەڕەمەکی یان تەنها بەپێی نرخە','هۆکارێکی نادیار و ناڕوون','هۆکارێکی گونجاو هەندێک جار','بەڵێ — هۆکارێکی ڕوون و دووبارە کە کڕیارەکان باسی دەکەن']}},
+{s:0,ar:{q:'هل حددت شركتك قيمها الأساسية التي توجه قراراتها وسلوكها؟',o:['لا قيم محددة إطلاقاً','قيم في ذهني لكن غير مكتوبة','قيم مكتوبة لكن لا تُطبق فعلياً','نعم — قيم واضحة موثقة وتُطبق في القرارات اليومية']},en:{q:'Has your company defined core values that guide its decisions and behavior?',o:['No defined values at all','Values in my head, not written','Written values that aren\'t actually applied','Yes — clear, documented values applied in daily decisions']},ku:{q:'ئایا کۆمپانیاکەت بەهای بنەڕەتی داناوە کە بڕیار و ڕەفتاری ئاراستە بکات؟',o:['هیچ بەهایەکی دیاریکراو نییە','بەهاکان لە مێشکمدان بەڵام نووسراو نین','بەهای نووسراو هەیە بەڵام لە ڕاستیدا جێبەجێ ناکرێت','بەڵێ — بەهای ڕوون و دۆکیومێنتکراو کە لە بڕیاری ڕۆژانەدا جێبەجێ دەکرێت']}},
+/* ═══ S1: الهوية البصرية والمطبوعات (Visual Identity & Print Materials) 4-7 ═══ */
+{s:1,ar:{q:'هل لديك شعار احترافي مصمم خصيصاً لشركتك؟',o:['لا يوجد شعار حتى الآن','شعار بسيط صممته بنفسي أو بأداة مجانية','شعار مصمم لكن يحتاج تطويراً','نعم — شعار احترافي مصمم من مصمم متخصص']},en:{q:'Do you have a professional logo designed specifically for your company?',o:['No logo yet','A simple logo I made myself or with a free tool','A designed logo that needs improvement','Yes — a professional logo made by a specialist designer']},ku:{q:'ئایا لۆگۆیەکی پیشەیی هەیە کە تایبەت بۆ کۆمپانیاکەت دیزاین کراوە؟',o:['هێشتا هیچ لۆگۆیەک نییە','لۆگۆیەکی سادە کە خۆم یان بە ئامرازێکی بەخۆڕایی دروستم کردووە','لۆگۆیەک دیزاین کراوە بەڵام پێویستی بە باشترکردنە','بەڵێ — لۆگۆیەکی پیشەیی لەلایەن دیزاینەرێکی تایبەتمەندەوە دروستکراوە']}},
+{s:1,ar:{q:'هل تستخدم نفس الألوان والخطوط في جميع موادك؟',o:['لا — كل قناة بألوان وخطوط مختلفة','تشابه جزئي غير مقصود','اتساق في معظم القنوات','نعم — نظام ألوان وخطوط موحد في كل مكان']},en:{q:'Do you use the same colors and fonts across all your materials?',o:['No — every channel uses different colors and fonts','Partial, unintentional similarity','Consistent across most channels','Yes — a unified color and font system everywhere']},ku:{q:'ئایا هەمان ڕەنگ و فۆنت لە هەموو مادەکانتدا بەکاردەهێنیت؟',o:['نەخێر — هەر کەناڵێک ڕەنگ و فۆنتی جیاوازی هەیە','لێکچوونێکی بەشی و بێ مەبەست','یەکگرتوویی لە زۆربەی کەناڵەکاندا','بەڵێ — سیستەمێکی ڕەنگ و فۆنتی یەکگرتوو لە هەموو شوێنێکدا']}},
+{s:1,ar:{q:'هل مطبوعاتك التسويقية (بطاقات عمل، بروشورات، تغليف، لافتات) تعكس هويتك البصرية باحتراف؟',o:['لا مطبوعات احترافية أصلاً — أو مطبوعات قديمة لا تشبه هويتنا الحالية','مطبوعات بسيطة لا تعكس الهوية بدقة','مطبوعات جيدة لكن غير محدثة بآخر هوية بصرية','نعم — مطبوعاتنا محدثة ومطابقة تماماً لهويتنا البصرية']},en:{q:'Do your printed materials (business cards, brochures, packaging, signage) professionally reflect your visual identity?',o:['No professional print materials at all — or old ones that don\'t match our current identity','Simple materials that don\'t accurately reflect the identity','Good materials but not updated to the latest identity','Yes — our print materials are updated and fully match our visual identity']},ku:{q:'ئایا چاپکراوەکانی بازرگانیت (کارتی بازرگانی، بروشور، پاکەت، تابلۆ) بە پیشەیی ناسنامەی بینراوت نیشان دەدەن؟',o:['هیچ چاپکراوێکی پیشەیی بوونی نییە — یان چاپکراوی کۆن کە لەگەڵ ناسنامەی ئێستامان ناگونجێت','چاپکراوی سادە کە بە وردی ناسنامەکە نیشان نادات','چاپکراوی باش بەڵام لەگەڵ دوایین ناسنامەی بینراو نوێ نەکراوەتەوە','بەڵێ — چاپکراوەکانمان نوێکراونەتەوە و بە تەواوی لەگەڵ ناسنامەی بینراومان دەگونجێن']}},
+{s:1,ar:{q:'هل صور ومحتوى شركتك المرئي بجودة احترافية ومتسقة؟',o:['صور عشوائية بجودة متفاوتة','بعض الصور الجيدة وسط أخرى ضعيفة','جودة جيدة لكن غير متسقة الأسلوب','نعم — تصوير احترافي بأسلوب موحد']},en:{q:'Is your company\'s visual content (photos, products, team, place) of professional, consistent quality?',o:['Random photos of mixed quality','Some good photos mixed with weak ones','Good quality but inconsistent style','Yes — professional photography in a unified style']},ku:{q:'ئایا وێنە و ناوەڕۆکی بینراوی کۆمپانیاکەت بە کوالیتی پیشەیی و یەکگرتوویە؟',o:['وێنەی هەڕەمەکی بە کوالیتی جیاواز','هەندێک وێنەی باش تێکەڵ بە وێنەی لاواز','کوالیتی باش بەڵام شێوازی یەکگرتوو نییە','بەڵێ — وێنەگرتنی پیشەیی بە شێوازێکی یەکگرتوو']}},
+/* ═══ S2: الحضور الرقمي والموقع الإلكتروني (Digital Presence & Website) 8-11 ═══ */
+{s:2,ar:{q:'هل لديك موقع إلكتروني احترافي يعكس هوية علامتك بشكل صحيح؟',o:['لا يوجد موقع إلكتروني','موقع بسيط قديم لا يعكس الهوية','موقع جيد لكن يحتاج تحديثاً','نعم — موقع احترافي محدث يعكس الهوية بدقة']},en:{q:'Do you have a professional website that correctly reflects your brand identity?',o:['No website at all','An old, simple site that doesn\'t reflect the identity','A good site that needs updating','Yes — a professional, updated site that accurately reflects the identity']},ku:{q:'ئایا ماڵپەڕێکی پیشەییت هەیە کە بە دروستی ناسنامەی براندەکەت نیشان دەدات؟',o:['هیچ ماڵپەڕێک بوونی نییە','ماڵپەڕێکی سادە و کۆن کە ناسنامەکە نیشان نادات','ماڵپەڕێکی باش بەڵام پێویستی بە نوێکردنەوەیە','بەڵێ — ماڵپەڕێکی پیشەیی و نوێکراوەتەوە کە بە وردی ناسنامەکە نیشان دەدات']}},
+{s:2,ar:{q:'هل حسابات علامتك على منصات التواصل نشطة ومحدثة بانتظام؟',o:['لا حسابات أو حسابات مهجورة تماماً','نشر نادر جداً بلا انتظام','نشر منتظم لكن بلا خطة','نعم — نشر منتظم ضمن خطة محتوى واضحة']},en:{q:'Are your brand\'s social media accounts active and regularly updated?',o:['No accounts, or completely abandoned ones','Very rare, irregular posting','Regular posting but with no plan','Yes — regular posting within a clear content plan']},ku:{q:'ئایا هەژمارەکانی براندەکەت لەسەر پلاتفۆرمی کۆمەڵایەتی چالاک و بەردەوام نوێ دەکرێنەوە؟',o:['هیچ هەژمارێک نییە یان بە تەواوی وازلێهێنراون','بڵاوکردنەوەیەکی زۆر کەم و بێ ڕێکوپێکی','بڵاوکردنەوەی ڕێکوپێک بەڵام بەبێ پلان','بەڵێ — بڵاوکردنەوەی ڕێکوپێک لە چوارچێوەی پلانێکی ناوەڕۆکی ڕوون']}},
+{s:2,ar:{q:'هل لديك تقييمات ومراجعات حقيقية وإيجابية على Google أو المنصات الأخرى؟',o:['لا تقييمات إطلاقاً','تقييمات قليلة جداً أو سلبية','تقييمات معقولة العدد والجودة','نعم — عدد جيد من التقييمات الإيجابية الموثقة']},en:{q:'Do you have real, positive reviews on Google or other platforms?',o:['No reviews at all','Very few or negative reviews','A reasonable number and quality of reviews','Yes — a good number of documented positive reviews']},ku:{q:'ئایا هەڵسەنگاندنی ڕاستەقینە و ئەرێنیت هەیە لەسەر Google یان پلاتفۆرمەکانی دیکە؟',o:['هیچ هەڵسەنگاندنێک نییە','هەڵسەنگاندنی زۆر کەم یان نەرێنی','ژمارە و کوالیتیەکی گونجاو لە هەڵسەنگاندنەکان','بەڵێ — ژمارەیەکی باش لە هەڵسەنگاندنی ئەرێنی و دۆکیومێنتکراو']}},
+{s:2,ar:{q:'هل تظهر شركتك في نتائج البحث عند البحث عن خدماتك في منطقتك؟',o:['لا تظهر إطلاقاً','تظهر في صفحات بعيدة جداً','تظهر أحياناً في الصفحة الأولى','نعم — تظهر باستمرار في النتائج الأولى']},en:{q:'Does your company show up in search results when people search for your services in your area?',o:['Never shows up at all','Shows up on very distant pages','Sometimes shows up on the first page','Yes — consistently shows up in top results']},ku:{q:'ئایا کۆمپانیاکەت لە ئەنجامەکانی گەڕان دەردەکەوێت کاتێک خەڵک گەڕان بۆ خزمەتگوزاریەکانت لە ناوچەکەت دەکەن؟',o:['بە تەواوی دەرناکەوێت','لە لاپەڕەی دوور زۆر دەردەکەوێت','هەندێک جار لە لاپەڕەی یەکەم دەردەکەوێت','بەڵێ — بەردەوام لە ئەنجامەکانی سەرەوە دەردەکەوێت']}},
+/* ═══ S3: المحتوى والتفاعل العضوي (Organic Content & Engagement) 12-15 ═══ */
+{s:3,ar:{q:'هل لديك خطة محتوى شهرية مكتوبة تحدد ماذا وأين ومتى تنشر؟',o:['ننشر عشوائياً بلا أي خطة','فكرة عامة غير مكتوبة','خطة بسيطة غير منتظمة','نعم — خطة محتوى شهرية موثقة ومتبعة']},en:{q:'Do you have a written monthly content plan defining what, where, and when to post?',o:['We post randomly with no plan','A general, unwritten idea','A simple, irregular plan','Yes — a documented, followed monthly content plan']},ku:{q:'ئایا پلانێکی ناوەڕۆکی مانگانەی نووسراوت هەیە کە دیاری بکات چی، لەکوێ، کەی بڵاو بکرێتەوە؟',o:['بە هەڕەمەکی بەبێ هیچ پلانێک بڵاو دەکەینەوە','بیرۆکەیەکی گشتی و نەنووسراو','پلانێکی سادە و بێ ڕێکوپێکی','بەڵێ — پلانێکی ناوەڕۆکی مانگانەی دۆکیومێنتکراو و شوێنکەوتوو']}},
+{s:3,ar:{q:'هل تعرف أي نوع من المحتوى (منشورات، فيديو، صور) يحقق أعلى تفاعل من جمهورك؟',o:['لا فكرة عن نوع المحتوى الأفضل أداءً','تخمين عام دون مراجعة الأرقام','ملاحظة بسيطة أحياناً لأداء المنشورات','نعم — نعرف بدقة أي نوع محتوى يحقق أفضل تفاعل']},en:{q:'Do you know which type of content (posts, video, photos) gets the most engagement from your audience?',o:['No idea which content type performs best','A general guess with no review of the numbers','Occasional simple observation of post performance','Yes — we know precisely which content type gets the best engagement']},ku:{q:'ئایا دەزانیت چ جۆرە ناوەڕۆکێک (پۆست، ڤیدیۆ، وێنە) زۆرترین کارلێک لە بینەرەکانت وەردەگرێت؟',o:['هیچ بیرۆکەیەک نییە کام ناوەڕۆک باشتر کار دەکات','خەمڵاندنێکی گشتی بەبێ پێداچوونەوەی ژمارەکان','تێبینیەکی سادە هەندێک جار بۆ کارایی پۆستەکان','بەڵێ — بە وردی دەزانین کام جۆرە ناوەڕۆک باشترین کارلێک وەردەگرێت']}},
+{s:3,ar:{q:'هل تردّ على تعليقات ورسائل العملاء على السوشيال ميديا خلال وقت معقول؟',o:['نادراً ما نرد أو لا نرد إطلاقاً','رد متأخر جداً وغير منتظم','رد خلال يوم أو يومين','نعم — رد سريع خلال ساعات قليلة دائماً']},en:{q:'Do you reply to customer comments and messages on social media within a reasonable time?',o:['Rarely or never reply','Very late, irregular replies','Reply within a day or two','Yes — always a quick reply within a few hours']},ku:{q:'ئایا لە کاتێکی گونجاودا وەڵامی کۆمێنت و پەیامی کڕیارەکان لەسەر میدیای کۆمەڵایەتی دەدەیتەوە؟',o:['زۆر کەم یان بە تەواوی وەڵام نادەینەوە','وەڵامدانەوەیەکی زۆر درەنگ و بێ ڕێکوپێکی','وەڵامدانەوە لە ماوەی ڕۆژێک یان دوو ڕۆژ','بەڵێ — هەمیشە وەڵامدانەوەیەکی خێرا لە چەند کاتژمێرێکدا']}},
+{s:3,ar:{q:'هل حملاتك التسويقية مرتبطة برسالة وقيم علامتك أم منفصلة عنها تماماً؟',o:['كل حملة منفصلة تماماً عن هوية العلامة','رابط ضعيف بينها','رابط معقول لكن غير مقصود دائماً','نعم — كل حملة تعزز الرسالة والقيم بوضوح']},en:{q:'Are your marketing campaigns tied to your brand\'s message and values, or entirely separate?',o:['Every campaign is entirely separate from the brand identity','A weak link between them','A reasonable, not always intentional link','Yes — every campaign clearly reinforces the message and values']},ku:{q:'ئایا کەمپینە بازرگانییەکانت بە پەیام و بەهاکانی براندەکەت پەیوەستن یان بە تەواوی جیاوازن؟',o:['هەر کەمپینێک بە تەواوی جیاوازە لە ناسنامەی براند','پەیوەندییەکی لاواز لە نێوانیاندا','پەیوەندییەکی گونجاو بەڵام هەمیشە بە مەبەست نییە','بەڵێ — هەر کەمپینێک بە ڕوونی پەیام و بەهاکان بەهێز دەکات']}},
+/* ═══ S4: تجربة العميل والفعاليات (Customer Experience & Events) 16-19 ═══ */
+{s:4,ar:{q:'هل تجربة العميل متسقة من أول تواصل حتى ما بعد البيع؟',o:['كل مرحلة تجربة مختلفة تماماً عن الأخرى','تشابه بسيط غير مقصود','اتساق في معظم المراحل','نعم — تجربة موحدة ومصممة بعناية من البداية للنهاية']},en:{q:'Is the customer experience consistent from first contact through after-sales?',o:['Every stage is completely different from the others','Minor unintentional similarity','Consistent across most stages','Yes — a unified experience carefully designed end to end']},ku:{q:'ئایا ئەزموونی کڕیار لە یەکەم پەیوەندییەوە تا پاش فرۆشتن یەکگرتووە؟',o:['هەر قۆناغێکی ئەزموون بە تەواوی جیاوازە لەوی دیکە','لێکچوونێکی بچووک و بێ مەبەست','یەکگرتوویی لە زۆربەی قۆناغەکاندا','بەڵێ — ئەزموونێکی یەکگرتوو کە بە وردی لە سەرەتاوە تا کۆتایی دیزاین کراوە']}},
+{s:4,ar:{q:'هل لديك بروتوكول واضح لكيفية تعامل الموظفين مع العملاء يعكس هوية العلامة؟',o:['كل موظف يتصرف حسب مزاجه','إرشادات شفهية غير موثقة','بروتوكول بسيط غير مكتمل','نعم — بروتوكول موثق يدرَّب عليه الموظفون']},en:{q:'Do you have a clear protocol for how staff engage with customers, reflecting the brand identity?',o:['Every employee acts on their own mood','Verbal, undocumented guidelines','A simple, incomplete protocol','Yes — a documented protocol staff are trained on']},ku:{q:'ئایا پرۆتۆکۆلێکی ڕوونت هەیە بۆ چۆنیەتی مامەڵەکردنی کارمەندان لەگەڵ کڕیارەکان کە ناسنامەی براند نیشان بدات؟',o:['هەر کارمەندێک بەپێی کەیفیەتی خۆی مامەڵە دەکات','ڕێنماییی دەمکی و بێ دۆکیومێنت','پرۆتۆکۆلێکی سادە و ناتەواو','بەڵێ — پرۆتۆکۆلێکی دۆکیومێنتکراو کە کارمەندان ڕاهێنراون لەسەری']}},
+{s:4,ar:{q:'هل تستخدم الفعاليات أو المعارض أو التواجد الميداني لتعزيز حضور علامتك أمام جمهورك؟',o:['لا نشارك في أي فعاليات أو معارض إطلاقاً','شاركنا مرة أو مرتين دون تخطيط حقيقي للهوية','نشارك أحياناً لكن بدون حضور بصري موحد','نعم — حضور ميداني منتظم ومصمم بعناية يعكس هويتنا']},en:{q:'Do you use events, exhibitions, or on-ground presence to reinforce your brand in front of your audience?',o:['We never participate in any events or exhibitions','Participated once or twice with no real identity planning','We participate sometimes but without a unified visual presence','Yes — regular, carefully designed on-ground presence that reflects our identity']},ku:{q:'ئایا چالاکی یان پێشانگا یان بوونی مەیدانی بەکاردەهێنیت بۆ بەهێزکردنی بوونی براندەکەت لەبەردەم بینەرەکانت؟',o:['هیچ چالاکییەک یان پێشانگایەک ناکەین','یەک یان دوو جار بەشداریمان کردووە بەبێ پلانێکی ڕاستەقینەی ناسنامە','هەندێک جار بەشداری دەکەین بەڵام بەبێ بوونێکی بینراوی یەکگرتوو','بەڵێ — بوونێکی مەیدانی بەردەوام و بە وردی دیزاینکراو کە ناسنامەکەمان نیشان دەدات']}},
+{s:4,ar:{q:'هل شكاوى العملاء تُعالج بطريقة تحافظ على صورة العلامة؟',o:['تُترك غالباً بلا رد','رد متأخر وغير منظم','رد جيد لكن غير موحد الأسلوب','نعم — نظام واضح للرد السريع بما يعكس قيم العلامة']},en:{q:'Are customer complaints handled in a way that protects the brand\'s image?',o:['Mostly left unanswered','Late, disorganized responses','Good responses but inconsistent style','Yes — a clear system for quick, on-brand responses']},ku:{q:'ئایا سکاڵای کڕیارەکان بە شێوەیەک چارەسەر دەکرێت کە وێنەی براندەکە بپارێزێت؟',o:['زۆرجار بەبێ وەڵام دەمێننەوە','وەڵامدانەوەیەکی درەنگ و بێ ڕێکوپێکی','وەڵامدانەوەیەکی باش بەڵام شێوازی یەکگرتوو نییە','بەڵێ — سیستەمێکی ڕوون بۆ وەڵامدانەوەی خێرا کە بەهاکانی براند نیشان دەدات']}},
+/* ═══ S5: التسعير والقيمة المُدركة (Pricing & Perceived Value) 20-23 ═══ */
+{s:5,ar:{q:'هل يرى عملاؤك أن أسعارك تعكس قيمة حقيقية، أم يقارنونك فقط بالأرخص؟',o:['يقارنوننا بالأرخص دائماً ونخسر على السعر','أحياناً نخسر بسبب السعر','إدراك جيد للقيمة في معظم الحالات','نعم — يدفعون بثقة لأنهم يرون القيمة الحقيقية']},en:{q:'Do customers see your prices as reflecting real value, or do they only compare you to the cheapest option?',o:['They always compare us to the cheapest and we lose on price','We sometimes lose because of price','Good value perception in most cases','Yes — they pay confidently because they see the real value']},ku:{q:'ئایا کڕیارەکانت بۆچوونیان وایە نرخەکانت بەهای ڕاستەقینە نیشان دەدەن، یان تەنها بەراوردت دەکەن لەگەڵ هەرزانترین؟',o:['هەمیشە بەراوردمان دەکەن لەگەڵ هەرزانترین و لەسەر نرخ زیانمان دەکات','هەندێک جار لەبەر نرخ زیانمان دەکات','تێگەیشتنێکی باش لە بەها لە زۆربەی حاڵەتەکاندا','بەڵێ — بە متمانەوە پارە دەدەن چونکە بەهای ڕاستەقینە دەبینن']}},
+{s:5,ar:{q:'هل رفعت أسعارك خلال آخر سنة دون أن تخسر عملاءك الأساسيين؟',o:['لم أجرؤ على رفع الأسعار إطلاقاً','حاولت وخسرت عملاء بسبب ذلك','رفعت بحذر شديد','نعم — رفعت الأسعار وحافظت على معظم العملاء']},en:{q:'Have you raised your prices in the last year without losing your core customers?',o:['Never dared to raise prices at all','Tried and lost customers because of it','Raised very cautiously','Yes — raised prices and kept most customers']},ku:{q:'ئایا لە ساڵی ڕابردوودا نرخەکانت بەرزکردووەتەوە بەبێ ئەوەی کڕیارە بنەڕەتییەکانت لەدەست بدەیت؟',o:['هەرگیز نەمجوڕیوە نرخ بەرزبکەمەوە','هەوڵمدا و لەبەر ئەوە کڕیارم لەدەستدا','بە زۆر وریاییەوە بەرزم کردەوە','بەڵێ — نرخم بەرزکردەوە و زۆربەی کڕیارەکانم پاراست']}},
+{s:5,ar:{q:'هل تُعتبر علامتك خياراً مميزاً في مجالها أم مجرد بديل عادي بين كثيرين؟',o:['بديل عادي بلا تمايز واضح','محاولات ضعيفة للتمايز','تمايز معقول في بعض الجوانب','نعم — يُنظر لنا كخيار مميز في السوق']},en:{q:'Is your brand seen as a premium option in its field, or just an ordinary alternative among many?',o:['An ordinary alternative with no clear differentiation','Weak attempts at differentiation','Reasonable differentiation in some aspects','Yes — we are seen as a premium choice in the market']},ku:{q:'ئایا براندەکەت وەک هەڵبژاردنێکی تایبەت لە بوارەکەیدا دەبینرێت یان تەنها جێگرەوەیەکی ئاسایی لەنێو زۆرێکدا؟',o:['جێگرەوەیەکی ئاسایی بەبێ جیاوازییەکی ڕوون','هەوڵی لاواز بۆ جیاوازکردنەوە','جیاوازییەکی گونجاو لە هەندێک لایەندا','بەڵێ — وەک هەڵبژاردنێکی تایبەت لە بازاڕدا دەبینرێین']}},
+{s:5,ar:{q:'هل تعرف علامتك التجارية بوضوح لماذا يستحق عرضك سعراً أعلى من المنافس الأرخص؟',o:['لا سبب واضح لدينا','سبب عام غير مقنع للعملاء','سبب معقول لكن غير مستخدم في التسويق','نعم — سبب واضح نستخدمه في كل رسائلنا']},en:{q:'Does your brand clearly know why your offering deserves a higher price than the cheaper competitor?',o:['No clear reason at all','A general, unconvincing reason for customers','A reasonable reason not used in marketing','Yes — a clear reason we use in all our messaging']},ku:{q:'ئایا براندەکەت بە ڕوونی دەزانێت بۆچی پێشکەشکراوەکەت شایانی نرخێکی بەرزترە لە ڕکابەری هەرزانتر؟',o:['هیچ هۆکارێکی ڕوونمان نییە','هۆکارێکی گشتی و بێ کاریگەری بۆ کڕیار','هۆکارێکی گونجاو بەڵام لە بازاڕگەریدا بەکارنایهێنین','بەڵێ — هۆکارێکی ڕوون کە لە هەموو پەیامەکانماندا بەکاری دەهێنین']}},
+/* ═══ S6: الأدوات والتقنية لإدارة العلامة (Brand Tools & Technology) 24-27 ═══ */
+{s:6,ar:{q:'هل تستخدم أدوات تصميم أو قوالب موحدة لإنتاج المحتوى بسرعة واتساق؟',o:['لا أدوات — كل تصميم يُصنع من الصفر بشكل عشوائي','أداة بسيطة بلا قوالب ثابتة','قوالب جزئية غير مكتملة','نعم — نظام قوالب جاهز يسرّع ويوحد الإنتاج']},en:{q:'Do you use design tools or unified templates to produce content quickly and consistently?',o:['No tools — every design is made from scratch randomly','A simple tool with no fixed templates','Partial, incomplete templates','Yes — a ready template system that speeds up and unifies production']},ku:{q:'ئایا ئامرازی دیزاین یان قاڵبی یەکگرتوو بەکاردەهێنیت بۆ بەرهەمهێنانی خێرا و یەکگرتووی ناوەڕۆک؟',o:['هیچ ئامرازێک نییە — هەر دیزاینێک بە هەڕەمەکی لە سفرەوە دروست دەکرێت','ئامرازێکی سادە بەبێ قاڵبی جێگیر','قاڵبی بەشی و ناتەواو','بەڵێ — سیستەمێکی قاڵبی ئامادە کە بەرهەمهێنان خێرا و یەکگرتوو دەکات']}},
+{s:6,ar:{q:'هل تستخدم أدوات جدولة لنشر المحتوى بانتظام بدل النشر اليدوي العشوائي؟',o:['نشر يدوي عشوائي بلا جدولة','محاولات نادرة للجدولة','جدولة جزئية لبعض القنوات','نعم — جدولة منتظمة عبر أداة مخصصة']},en:{q:'Do you use scheduling tools to post content regularly instead of random manual posting?',o:['Random manual posting with no scheduling','Rare attempts at scheduling','Partial scheduling for some channels','Yes — regular scheduling through a dedicated tool']},ku:{q:'ئایا ئامرازی خشتەکردن بەکاردەهێنیت بۆ بڵاوکردنەوەی ڕێکوپێکی ناوەڕۆک لە جیاتی بڵاوکردنەوەی دەستی هەڕەمەکی؟',o:['بڵاوکردنەوەی دەستی هەڕەمەکی بەبێ خشتەکردن','هەوڵی کەم بۆ خشتەکردن','خشتەکردنی بەشی بۆ هەندێک کەناڵ','بەڵێ — خشتەکردنی ڕێکوپێک لە ڕێگەی ئامرازێکی تایبەتەوە']}},
+{s:6,ar:{q:'هل بيانات علامتك محفوظة ومنظمة في مكان يسهل الرجوع إليه؟',o:['بيانات مبعثرة أو غير محفوظة أصلاً','محفوظة جزئياً وبشكل غير منظم','منظمة نسبياً لكن ناقصة','نعم — منظمة بالكامل وسهلة الوصول']},en:{q:'Is your brand\'s data (followers, engagement, customers) stored and organized somewhere easy to reference?',o:['Scattered data, or not stored at all','Partially stored, unorganized','Fairly organized but incomplete','Yes — fully organized and easy to access']},ku:{q:'ئایا داتای براندەکەت پارێزراو و ڕێکخراوە لە شوێنێکدا کە ئاسان بگەڕێیتەوە بۆی؟',o:['داتای پەرتەوازە یان بە تەواوی هەڵنەگیراوە','بەشی هەڵگیراوە و بە شێوەیەکی ناڕێکخراو','نسبەتاً ڕێکخراوە بەڵام ناتەواوە','بەڵێ — بە تەواوی ڕێکخراوە و ئاسان دەستت پێدەگات']}},
+{s:6,ar:{q:'هل استخدمت أو تفكر باستخدام الذكاء الاصطناعي لتسريع إنتاج المحتوى مع الحفاظ على هوية العلامة؟',o:['لا أستخدمه ولا أعرف كيف','فكرت لكن لم أجرب','أستخدمه أحياناً بشكل محدود','نعم — أستخدمه بانتظام ضمن إطار يحافظ على الهوية']},en:{q:'Have you used or considered using AI to speed up content production while preserving the brand identity?',o:['I don\'t use it and don\'t know how','Considered it but never tried','I use it sometimes in a limited way','Yes — I use it regularly within a framework that preserves the identity']},ku:{q:'ئایا زیرەکی دەستکردت بەکارهێناوە یان بیرت لێکردووەتەوە بۆ خێراکردنی بەرهەمهێنانی ناوەڕۆک لەگەڵ پاراستنی ناسنامەی براند؟',o:['بەکاری ناهێنم و نازانم چۆن','بیرم لێکردووەتەوە بەڵام هەرگیز تاقیم نەکردووەتەوە','هەندێک جار بە شێوەیەکی سنووردار بەکاری دەهێنم','بەڵێ — بەردەوام لە چوارچێوەیەکدا بەکاری دەهێنم کە ناسنامەکە دەپارێزێت']}},
+/* ═══ S7: الولاء والجاهزية للنمو (Loyalty & Growth Readiness) 28-31 ═══ */
+{s:7,ar:{q:'هل لديك عملاء يعودون للشراء منك بسبب ثقتهم بعلامتك تحديداً؟',o:['لا نلاحظ أي ولاء واضح للعلامة','بعض العملاء يعودون بالصدفة','نسبة معقولة من العملاء المتكررين','نعم — قاعدة واضحة من العملاء الأوفياء']},en:{q:'Do you have customers who return specifically because they trust your brand?',o:['No noticeable brand loyalty at all','Some customers return by chance','A reasonable share of repeat customers','Yes — a clear base of loyal customers']},ku:{q:'ئایا کڕیارت هەیە کە دەگەڕێنەوە بۆ کڕین لەبەر متمانەیان بە تایبەت بە براندەکەت؟',o:['هیچ دڵسۆزییەکی ڕوونمان بۆ براند نابینین','هەندێک کڕیار بە هەڕەمەکی دەگەڕێنەوە','ڕێژەیەکی گونجاو لە کڕیاری دووبارە','بەڵێ — بنکەیەکی ڕوون لە کڕیاری دڵسۆزمان هەیە']}},
+{s:7,ar:{q:'هل خصصت ميزانية تقريبية لتطوير العلامة التجارية تواكب نمو شركتك؟',o:['لم أفكر في الأمر من ناحية الميزانية إطلاقاً','فكرة عامة دون رقم محدد','لدي فكرة تقريبية عن الميزانية المطلوبة','نعم — ميزانية محددة وجاهزة للتنفيذ']},en:{q:'Have you set an approximate budget for brand development (identity, content, campaigns) to match your growth?',o:['Haven\'t thought about the budget at all','A general idea with no specific figure','A rough idea of the required budget','Yes — a specific, ready-to-execute budget']},ku:{q:'ئایا بودجەیەکی نزیک تەرخانکردووە بۆ گەشەپێدانی براند کە لەگەڵ گەشەکردنی کۆمپانیاکەت بگونجێت؟',o:['بیرم لێنەکردووەتەوە بە هیچ شێوەیەک لەبارەی بودجەوە','بیرۆکەیەکی گشتی بەبێ ژمارەیەکی دیاریکراو','بیرۆکەیەکی نزیک لەبارەی بودجەی پێویست هەیە','بەڵێ — بودجەیەکی دیاریکراو و ئامادە بۆ جێبەجێکردن']}},
+{s:7,ar:{q:'هل شركتك جاهزة لبناء فريق أو الاستعانة بجهة متخصصة لإدارة العلامة باحتراف أكبر؟',o:['لا — لا وقت ولا استعداد للتفكير في الأمر','فكرة بعيدة المدى فقط','استعداد جزئي لكن غير محدد','نعم — جاهزون فعلياً للاستثمار في ذلك قريباً']},en:{q:'Is your company ready to build a team or hire a specialist to manage the brand more professionally?',o:['No — no time or readiness to even consider it','Only a long-term idea','Partial but undefined readiness','Yes — actually ready to invest in this soon']},ku:{q:'ئایا کۆمپانیاکەت ئامادەیە بۆ بنیاتنانی تیمێک یان بانگهێشتکردنی لایەنێکی تایبەتمەند بۆ بەڕێوەبردنی براند بە پیشەییتر؟',o:['نەخێر — نە کات و نە ئامادەیی بۆ بیرکردنەوە لەبارەی','تەنها بیرۆکەیەکی دوورخایەن','ئامادەیی بەشی بەڵام نادیارکراو','بەڵێ — بەڕاستی ئامادەین بۆ وەبەرهێنان لەمە بەم زووانە']}},
+{s:7,ar:{q:'هل يوصي عملاؤك الحاليون بك لأصدقائهم أو زملائهم بشكل ملحوظ؟',o:['لا نلاحظ أي توصيات تقريباً','نادرة جداً','توصيات معقولة من حين لآخر','نعم — إحالات منتظمة وملحوظة من العملاء']},en:{q:'Do your current customers notably recommend you to friends or colleagues?',o:['Almost no noticeable recommendations','Very rare','Reasonable recommendations from time to time','Yes — regular, notable referrals from customers']},ku:{q:'ئایا کڕیارە ئێستاکانت بە شێوەیەکی بەرچاو تۆ بۆ هاوڕێ یان هاوکارەکانیان پێشنیار دەکەن؟',o:['هەمووجار پێشنیارکردنێکی بەرچاو نابینین','زۆر کەم','پێشنیارکردنی گونجاو هەندێک کات','بەڵێ — ئاماژەکردنی ڕێکوپێک و بەرچاو لە کڕیارەکان']}},
+/* ═══ S8: توثيق دليل العلامة (Brand Guidelines Documentation) 32-35 ═══ */
+{s:8,ar:{q:'هل لديك دليل علامة تجارية مكتوب يشرح الهوية والرسالة والقيم لأي موظف جديد؟',o:['لا يوجد أي دليل','معلومات متناثرة غير مجمعة','دليل ناقص قيد الإعداد','نعم — دليل شامل وجاهز للاستخدام']},en:{q:'Do you have a written brand guide explaining identity, message, and values for new hires?',o:['No guide at all','Scattered, uncollected information','An incomplete guide in progress','Yes — a comprehensive, ready-to-use guide']},ku:{q:'ئایا ڕێبەرێکی نووسراوی براندت هەیە کە ناسنامە، پەیام و بەها ڕوون بکاتەوە بۆ هەر کارمەندێکی نوێ؟',o:['هیچ ڕێبەرێک بوونی نییە','زانیاری پەرتەوازە و کۆنەکراوە','ڕێبەرێکی ناتەواو لە قۆناغی ئامادەکردندایە','بەڵێ — ڕێبەرێکی گشتگیر و ئامادە بۆ بەکارهێنان']}},
+{s:8,ar:{q:'هل قوالب المحتوى موحدة الشكل بما يعكس الهوية؟',o:['كل قالب مختلف تماماً وبدون هوية','بعض التوحيد غير المقصود','معظم القوالب متشابهة','نعم — قوالب موحدة رسمياً بهوية واحدة']},en:{q:'Are content templates (proposals, invoices, messages) unified in a way that reflects the identity?',o:['Every template is completely different with no identity','Some unintentional uniformity','Most templates are similar','Yes — officially unified templates with one identity']},ku:{q:'ئایا قاڵبی ناوەڕۆک (پێشنیار، پسوولە، پەیام) یەکگرتوون بە شێوەیەک کە ناسنامەکە نیشان بدەن؟',o:['هەر قاڵبێک بە تەواوی جیاوازە و بەبێ ناسنامە','هەندێک یەکگرتووی بێ مەبەست','زۆربەی قاڵبەکان لێکچوون','بەڵێ — قاڵبی یەکگرتووی فەرمی بە یەک ناسنامە']}},
+{s:8,ar:{q:'لو غادر الشخص المسؤول عن التسويق اليوم، هل ستضيع معرفة هوية العلامة معه؟',o:['نعم — كل شيء في ذهنه فقط','معظم المعرفة معه','بعضها موثق والبعض في ذهنه','لا — كل شيء موثق ويمكن لأي شخص متابعته']},en:{q:'If the person responsible for marketing left today, would brand identity knowledge leave with them?',o:['Yes — it\'s all only in their head','Most of the knowledge is with them','Some is documented, some is in their head','No — everything is documented and anyone can pick it up']},ku:{q:'ئەگەر ئەو کەسەی بەرپرسیارە لە بازاڕگەری ئەمڕۆ بڕوات، ئایا زانیاری ناسنامەی براند لەگەڵی دەڕوات؟',o:['بەڵێ — هەموو شتێک تەنها لە مێشکیدایە','زۆربەی زانیارییەکان لەلای ئەون','هەندێکیان دۆکیومێنتکراون و هەندێکیان لە مێشکیدان','نەخێر — هەموو شتێک دۆکیومێنتکراوە و هەر کەسێک دەتوانێت بەردەوامی پێبدات']}},
+{s:8,ar:{q:'هل توجد نسخة رقمية منظمة تجمع كل ملفات الهوية والشعارات والقوالب؟',o:['ملفات مبعثرة بلا تنظيم','بعضها في مكان واحد','منظمة جزئياً','نعم — مكتبة رقمية منظمة يسهل الوصول لها']},en:{q:'Is there an organized digital location holding all identity files, logos, and templates?',o:['Scattered files with no organization','Some of it in one place','Partially organized','Yes — an organized digital library that\'s easy to access']},ku:{q:'ئایا وەشانێکی دیجیتاڵی ڕێکخراو هەیە کە هەموو فایلەکانی ناسنامە، لۆگۆ و قاڵبەکان کۆبکاتەوە؟',o:['فایلی پەرتەوازە بەبێ ڕێکخستن','هەندێکیان لە یەک شوێندان','بەشی ڕێکخراوە','بەڵێ — کتێبخانەیەکی دیجیتاڵی ڕێکخراو کە ئاسان دەستت پێدەگات']}},
+/* ═══ S9: الترويج والإعلانات (Promotion & Advertising) 36-39 ═══ */
+{s:9,ar:{q:'هل تستخدم الإعلانات المدفوعة (سوشيال ميديا أو جوجل) للوصول إلى عملاء جدد؟',o:['لا نستخدم أي إعلانات مدفوعة إطلاقاً','جربنا مرة أو مرتين دون نتائج واضحة','نستخدمها أحياناً لكن بلا استراتيجية ثابتة','نعم — إعلانات مدفوعة منتظمة ضمن خطة واضحة']},en:{q:'Do you use paid advertising (social media or Google) to reach new customers?',o:['We never use any paid advertising','Tried once or twice with no clear results','We use it sometimes but with no consistent strategy','Yes — regular paid advertising within a clear plan']},ku:{q:'ئایا ڕیکلامی پارەدراو (میدیای کۆمەڵایەتی یان گووگڵ) بەکاردەهێنیت بۆ گەیشتن بە کڕیاری نوێ؟',o:['بە هیچ شێوەیەک ڕیکلامی پارەدراو بەکارناهێنین','یەک یان دوو جارمان تاقیکردووەتەوە بەبێ ئەنجامێکی ڕوون','هەندێک جار بەکاری دەهێنین بەڵام بەبێ ستراتیژیەکی جێگیر','بەڵێ — ڕیکلامی پارەدراوی ڕێکوپێک لە چوارچێوەی پلانێکی ڕوون']}},
+{s:9,ar:{q:'هل تستخدم إعلانات تقليدية (مطبوعة، لافتات خارجية، راديو) لدعم انتشار علامتك محلياً؟',o:['لا نستخدم أي إعلانات تقليدية إطلاقاً','جربنا مرة دون تخطيط حقيقي','نستخدمها أحياناً بشكل محدود','نعم — إعلانات تقليدية منتظمة تدعم حضورنا المحلي']},en:{q:'Do you use traditional advertising (print, outdoor signage, radio) to support your brand\'s local reach?',o:['We never use any traditional advertising','Tried once with no real planning','We use it sometimes in a limited way','Yes — regular traditional advertising supporting our local presence']},ku:{q:'ئایا ڕیکلامی نەریتی (چاپکراو، تابلۆی دەرەوە، ڕادیۆ) بەکاردەهێنیت بۆ پشتگیریکردنی بڵاوبوونەوەی براندەکەت لە ناوچەکەت؟',o:['بە هیچ شێوەیەک ڕیکلامی نەریتی بەکارناهێنین','یەک جارمان تاقیکردووەتەوە بەبێ پلانێکی ڕاستەقینە','هەندێک جار بە شێوەیەکی سنووردار بەکاری دەهێنین','بەڵێ — ڕیکلامی نەریتی ڕێکوپێک کە پشتگیری بوونی ناوخۆیمان دەکات']}},
+{s:9,ar:{q:'هل تستخدم عروضاً ترويجية أو خصومات محددة زمنياً لتحفيز الشراء؟',o:['لا نستخدم أي عروض أو خصومات إطلاقاً','عروض نادرة وغير مخطط لها','عروض موسمية بسيطة أحياناً','نعم — عروض ترويجية منتظمة ومخطط لها بعناية']},en:{q:'Do you use time-limited promotional offers or discounts to drive purchases?',o:['We never use any offers or discounts','Rare, unplanned offers','Simple seasonal offers sometimes','Yes — regular, carefully planned promotional offers']},ku:{q:'ئایا پێشنیاری بازرگانی یان داشکاندنی کاتی سنووردار بەکاردەهێنیت بۆ هاندانی کڕین؟',o:['بە هیچ شێوەیەک پێشنیار یان داشکاندن بەکارناهێنین','پێشنیاری کەم و بێ پلان','پێشنیاری وەرزی سادە هەندێک جار','بەڵێ — پێشنیاری بازرگانی ڕێکوپێک و بە وردی پلاندانراو']}},
+{s:9,ar:{q:'هل تقيس أي قناة إعلانية تجلب لك أفضل عائد على الإنفاق؟',o:['لا قياس إطلاقاً — ننفق دون معرفة النتيجة','تخمين عام دون بيانات','قياس أساسي لبعض القنوات','نعم — قياس دقيق يوضح أفضل قناة عائداً']},en:{q:'Do you measure which advertising channel gives you the best return on spend?',o:['No measurement at all — we spend without knowing the result','A general guess with no data','Basic measurement for some channels','Yes — accurate measurement showing the best-performing channel']},ku:{q:'ئایا پێدەچیت کام کەناڵی ڕیکلامی باشترین گەڕانەوەی خەرجی بۆت دەهێنێت؟',o:['هیچ پێوانەیەک نییە — خەرج دەکەین بەبێ زانینی ئەنجام','خەمڵاندنێکی گشتی بەبێ داتا','پێوانەیەکی سەرەتایی بۆ هەندێک کەناڵ','بەڵێ — پێوانەیەکی وردی هەیە کە باشترین کەناڵی گەڕانەوە نیشان دەدات']}}
+];
+
+/* ── INIT ─────────────────── */
+ANS  = new Array(QS.length).fill(null);
+CONF = new Array(QS.length).fill(false);
+INFO.da = new Date().toISOString().split('T')[0];
+
+/* ── HELPERS ──────────────── */
+function t(){ return TX[L]; }
+function consultantBadge(){
+  return '<div class="consultant-badge">'+
+    '<div class="consultant-name">'+T3('Haval للعلامات التجارية','Haval — Branding Studio','Haval بۆ براندسازی')+'</div>'+
+    '<div class="consultant-title">'+T3('استشارات هوية وعلامة تجارية متكاملة','Integrated Brand & Identity Consulting','ڕاوێژکاری تەواوی ناسنامە و براند')+'</div>'+
+    '<div class="consultant-contact">'+
+      '<a href="https://wa.me/9647505102695" target="_blank" rel="noopener">💬 <span dir="ltr" style="unicode-bidi:isolate">+964 750 510 2695</span></a>'+
+      '<a href="mailto:nanooneman@gmail.com"><span dir="ltr" style="unicode-bidi:isolate">📧 nanooneman@gmail.com</span></a>'+
+    '</div>'+
+  '</div>';
+}
+function col(v){ return v<35?'#A32D2D':v<55?'#C07A00':v<75?'#1D9E75':'#0F6E56'; }
+function slbl(v){ return t().lbl(v); }
+function sc(ix){
+  var s=0,c=0;
+  ix.forEach(function(i){ if(ANS[i]!==null){s+=ANS[i];c++;} });
+  return c ? Math.round((s/c)*33.3) : 0;
+}
+function fd(d){
+  try{ return new Date(d).toLocaleDateString(L==='ar'?'ar-SA':(L==='ku'?'ckb':'en-GB'),{year:'numeric',month:'long',day:'numeric'}); }
+  catch(e){ return d; }
+}
+function minsLeft(){
+  var done=ANS.filter(function(a){return a!==null;}).length;
+  return Math.max(1, Math.round((QS.length-done)*0.14));
+}
+function getSectorName(){
+  if(BIZ_SECTOR<0) return '';
+  return L==='ar' ? SECTORS_AR[BIZ_SECTOR] : (L==='ku'?SECTORS_KU[BIZ_SECTOR]:SECTORS_EN[BIZ_SECTOR]);
+}
+
+/* ── SAVE / LOAD ──────────── */
+function saveProgress(){
+  try{
+    localStorage.setItem('brandcheckup_v1', JSON.stringify({
+      ANS:ANS, CONF:CONF, INFO:INFO, CUR:CUR,
+      BIZ:BIZ_SIZE, SEC:BIZ_SECTOR, CODE:LEAD_CODE, ts:Date.now()
+    }));
+  }catch(e){}
+}
+function loadProgress(){
+  try{
+    var d=JSON.parse(localStorage.getItem('brandcheckup_v1')||'null');
+    if(!d||!d.ts||(Date.now()-d.ts)>172800000) return false;
+    ANS=d.ANS||new Array(QS.length).fill(null);
+    CONF=d.CONF||new Array(QS.length).fill(false);
+    INFO=d.INFO||INFO; CUR=d.CUR||0;
+    BIZ_SIZE=d.BIZ||''; BIZ_SECTOR=d.SEC!=null?d.SEC:-1;
+    LEAD_CODE=d.CODE||genLeadCode();
+    return true;
+  }catch(e){ return false; }
+}
+
+/* ── BENCHMARKS ───────────── */
+var SIZE_BENCH={
+  freelance:34, startup:27, small:42, medium:53, def:40
+};
+function getBench(){
+  var tx=t();
+  var avg = BIZ_SECTOR>=0 ? (SECTOR_BENCH[BIZ_SECTOR]||40) : (SIZE_BENCH[BIZ_SIZE]||40);
+  var name = getSectorName() || (tx.sizes.filter(function(s){return s.id===BIZ_SIZE;})[0]||{lbl:tx.benchLbl}).lbl;
+  return {avg:avg, lbl:name};
+}
+
+/* ── SHARE ─────────────────── */
+function shareTeamSummary(){
+  var r=compute(), tx=t(), sl=tx.sLbls;
+  var sorted=r.s.map(function(v,i){return {v:v,n:sl[i]};}).sort(function(a,b){return a.v-b.v;});
+  var msg=tx.shareMsg(INFO.co, r.ov, sorted[0].n, sorted[1].n);
+  window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank');
+}
+
+/* ── SWITCH LANG ──────────── */
+function switchLang(lang){
+  L=lang;
+  var root=document.getElementById('root');
+  root.lang=(L==='ku'?'ckb':L); root.dir=L==='en'?'ltr':'rtl';
+  updateLangButtons();
+  document.getElementById('hd-title').textContent=t().hdTitle;
+  document.getElementById('hd-sub').textContent=t().hdSub;
+  document.getElementById('pill-q').textContent=t().pq;
+  document.getElementById('pill-s').textContent=t().ps;
+  document.getElementById('pill-r').textContent=t().pr;
+  document.getElementById('hd-badge').innerHTML='&#9679; '+t().badge;
+  if(PAGE==='size')    renderSize();
+  else if(PAGE==='info')    renderInfo();
+  else if(PAGE==='survey')  renderQ();
+  else if(PAGE==='summary') renderSummary();
+  else                      renderReport();
+}
+function updateLangButtons(){
+  ['ar','en','ku'].forEach(function(lg){
+    var b=document.getElementById('lang-btn-'+lg);
+    if(b){ if(lg===L){ b.classList.add('lang-active'); } else { b.classList.remove('lang-active'); } }
+  });
+}
+
+/* ═══════════════════════════════════════════════
+   PAGE 0 — SIZE + SECTOR (combined onboarding)
+═══════════════════════════════════════════════ */
+function renderSize(){
+  PAGE='size';
+  var tx=t();
+  var app=document.getElementById('app');
+  app.innerHTML='';
+
+  /* resume banner */
+  var hasSave=false;
+  try{
+    var d=JSON.parse(localStorage.getItem('brandcheckup_v1')||'null');
+    if(d&&d.ts&&(Date.now()-d.ts)<172800000) hasSave=true;
+  }catch(e){}
+
+  var wrap=document.createElement('div');
+  wrap.style.cssText='';
+  wrap.innerHTML += consultantBadge();
+
+  if(hasSave){
+    var rv=document.createElement('div');
+    rv.style.cssText='background:#E6F1FB;border:1px solid #C3DDF8;border-radius:10px;padding:.75rem 1rem;margin-bottom:1rem;display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap';
+    rv.innerHTML='<span style="font-size:13px;color:#042C53;font-weight:500">&#128190; '+T3('لديك تقييم محفوظ','You have a saved assessment','هەڵسەنگاندنێکی پاشەکەوتکراوت هەیە')+'</span>'+
+      '<button onclick="resumeSaved()" style="padding:6px 14px;background:#185FA5;color:#fff;border:none;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit">'+T3('استكمال','Resume','بەردەوامبوون')+'</button>';
+    wrap.appendChild(rv);
+  }
+
+  /* CARD 1 — size + sector (both required) */
+  var card1=document.createElement('div');
+  card1.style.cssText='background:#fff;border:1px solid #E5E3DC;border-radius:14px;padding:1.25rem;margin-bottom:.75rem';
+  var step1=document.createElement('div'); step1.className='onboard-step';
+  step1.textContent=T3('الخطوة 1 من 2 — حجم العمل والقطاع (إلزامي)','Step 1 of 2 — Business Size & Sector (Required)','هەنگاوی ١ لە ٢ — قەبارەی بزنس و بوار (پێویستە)');
+  card1.appendChild(step1);
+  var t1=document.createElement('div'); t1.style.cssText='font-size:15px;font-weight:700;margin-bottom:4px';
+  t1.textContent=tx.sizeT; card1.appendChild(t1);
+  var s1=document.createElement('div'); s1.style.cssText='font-size:12px;color:#5F5E5A;margin-bottom:.9rem';
+  s1.textContent=tx.sizeSub; card1.appendChild(s1);
+  var grid=document.createElement('div'); grid.className='size-grid';
+  tx.sizes.forEach(function(sz){
+    var card=document.createElement('div');
+    card.className='size-card'+(BIZ_SIZE===sz.id?' sel':'');
+    card.innerHTML='<div class="size-icon">'+sz.icon+'</div><div class="size-lbl">'+sz.lbl+'</div><div class="size-sub">'+sz.sub+'</div>';
+    card.onclick=function(){
+      BIZ_SIZE=sz.id;
+      document.querySelectorAll('.size-card').forEach(function(c){c.classList.remove('sel');});
+      card.classList.add('sel');
+      document.getElementById('size-req-msg').classList.remove('show');
+    };
+    grid.appendChild(card);
+  });
+  card1.appendChild(grid);
+  var sizeReqMsg=document.createElement('div');
+  sizeReqMsg.className='sec-req'; sizeReqMsg.id='size-req-msg';
+  sizeReqMsg.style.marginBottom='.9rem';
+  sizeReqMsg.textContent=T3('* يرجى اختيار حجم العمل للمتابعة','* Please select your business size to continue','* تکایە قەبارەی بزنسەکەت هەڵبژێرە بۆ بەردەوامبوون');
+  card1.appendChild(sizeReqMsg);
+
+  var t2=document.createElement('div'); t2.style.cssText='font-size:15px;font-weight:700;margin-bottom:4px';
+  t2.textContent=T3('ما قطاع عملك؟','What is your business sector?','بواری کارەکەت چییە؟');
+  card1.appendChild(t2);
+  var s2=document.createElement('div'); s2.style.cssText='font-size:12px;color:#5F5E5A;margin-bottom:.9rem';
+  s2.textContent=T3('سيُحسب متوسط السوق المناسب لقطاعك ويُقارن بنتيجتك','The right market average for your sector will be calculated and compared to your score','مامناوەندی گونجاوی بازاڕ بۆ بوارەکەت دەژمێردرێت و لەگەڵ ئەنجامەکەت بەراورد دەکرێت');
+  card1.appendChild(s2);
+  var sel=document.createElement('select');
+  sel.className='sec-select'+(BIZ_SECTOR>=0?' filled':'');
+  sel.id='sector-sel';
+  var defOpt=document.createElement('option');
+  defOpt.value='-1';
+  defOpt.textContent=T3('— اختر قطاعك —','— Select your sector —','— بوارەکەت هەڵبژێرە —');
+  sel.appendChild(defOpt);
+  var sArr=L==='ar'?SECTORS_AR:(L==='ku'?SECTORS_KU:SECTORS_EN);
+  sArr.forEach(function(name,idx){
+    var opt=document.createElement('option');
+    opt.value=idx; opt.textContent=name;
+    if(BIZ_SECTOR===idx) opt.selected=true;
+    sel.appendChild(opt);
+  });
+  sel.onchange=function(){
+    BIZ_SECTOR=parseInt(sel.value);
+    sel.className='sec-select'+(BIZ_SECTOR>=0?' filled':'');
+    document.getElementById('sec-req-msg').classList.remove('show');
+  };
+  card1.appendChild(sel);
+  var reqMsg=document.createElement('div');
+  reqMsg.className='sec-req'; reqMsg.id='sec-req-msg';
+  reqMsg.textContent=T3('* يرجى اختيار القطاع للمتابعة','* Please select your sector to continue','* تکایە بوارەکەت هەڵبژێرە بۆ بەردەوامبوون');
+  card1.appendChild(reqMsg);
+  wrap.appendChild(card1);
+
+  /* CARD 3 — contact info (required) */
+  var card3=document.createElement('div');
+  card3.style.cssText='background:#fff;border:1px solid #E5E3DC;border-radius:14px;padding:1.25rem;margin-bottom:.75rem';
+  var step3=document.createElement('div'); step3.className='onboard-step';
+  step3.textContent=T3('الخطوة 2 من 2 — معلومات التواصل (إلزامي)','Step 2 of 2 — Contact Info (Required)','هەنگاوی ٢ لە ٢ — زانیاری پەیوەندی (پێویستە)');
+  card3.appendChild(step3);
+  var t3=document.createElement('div'); t3.style.cssText='font-size:14px;font-weight:700;margin-bottom:.9rem';
+  t3.textContent=tx.infoT; card3.appendChild(t3);
+  function mkF(lTxt,id,type,val){
+    var g=document.createElement('div'); g.style.marginBottom='8px';
+    var lb=document.createElement('label'); lb.className='fl'; lb.textContent=lTxt;
+    var inp=document.createElement('input'); inp.className='fi'; inp.type=type||'text';
+    inp.id=id; inp.placeholder='...'; inp.value=val||'';
+    g.appendChild(lb); g.appendChild(inp); return g;
+  }
+  function mkRow2(items,mb){
+    var row=document.createElement('div');
+    row.style.cssText='display:grid;grid-template-columns:'+Array(items.length).fill('1fr').join(' ')+';gap:8px;margin-bottom:'+(mb||'8px');
+    items.forEach(function(it){row.appendChild(mkF(it.l,it.id,it.t,it.v));});
+    return row;
+  }
+  var vco=INFO.co==='—'?'':INFO.co, vse=INFO.se==='—'?'':INFO.se;
+  var vci=INFO.ci==='—'?'':INFO.ci, vpe=INFO.pe==='—'?'':INFO.pe;
+  var vda=INFO.da||new Date().toISOString().split('T')[0];
+  var vem=INFO.em||'', vwa=INFO.wa||'';
+  var r0=document.createElement('div'); r0.style.marginBottom='8px';
+  r0.appendChild(mkF(tx.lco,'f-co','text',vco)); card3.appendChild(r0);
+  card3.appendChild(mkRow2([{l:tx.lpe,id:'f-pe',v:vpe},{l:tx.lci,id:'f-ci',v:vci}],'8px'));
+  card3.appendChild(mkRow2([
+    {l:T3('البريد الإلكتروني','Email','ئیمەیل'),id:'f-email',t:'email',v:vem},
+    {l:T3('رقم واتساب','WhatsApp Number','ژمارەی واتساپ'),id:'f-wa',t:'tel',v:vwa}
+  ],'4px'));
+  ['f-co','f-pe','f-email','f-wa'].forEach(function(id){
+    setTimeout(function(){
+      var el=document.getElementById(id);
+      if(el) el.addEventListener('input',function(){
+        document.getElementById('contact-req-msg').classList.remove('show');
+      });
+    },0);
+  });
+  var contactReqMsg=document.createElement('div');
+  contactReqMsg.className='sec-req'; contactReqMsg.id='contact-req-msg';
+  contactReqMsg.style.marginBottom='.6rem';
+  contactReqMsg.textContent=T3('* يرجى إدخال اسمك أو اسم شركتك، والبريد الإلكتروني أو رقم الواتساب','* Please enter your name or company, and either an email or WhatsApp number','* تکایە ناوت یان ناوی کۆمپانیاکەت بنووسە، لەگەڵ ئیمەیل یان ژمارەی واتساپ');
+  card3.appendChild(contactReqMsg);
+  card3.appendChild(mkRow2([{l:tx.lse,id:'f-se',v:vse},{l:tx.lda,id:'f-da',t:'date',v:vda}],'1rem'));
+  wrap.appendChild(card3);
+
+  /* START button */
+  var btn=document.createElement('button');
+  btn.className='btn-main';
+  btn.innerHTML=T3('ابدأ التشخيص &larr;','Start Diagnosis &rarr;','دەستپێکردنی پشکنین &larr;');
+  btn.onclick=function(){
+    /* validate size */
+    if(!BIZ_SIZE){
+      document.getElementById('size-req-msg').classList.add('show');
+      document.querySelector('.size-grid').scrollIntoView({behavior:'smooth',block:'center'});
+      return;
+    }
+    /* validate sector */
+    var secVal=parseInt(document.getElementById('sector-sel').value);
+    if(secVal<0){
+      document.getElementById('sec-req-msg').classList.add('show');
+      document.getElementById('sector-sel').focus();
+      document.getElementById('sector-sel').scrollIntoView({behavior:'smooth',block:'center'});
+      return;
+    }
+    /* validate contact: (name or company) AND (email or whatsapp) */
+    var coVal=document.getElementById('f-co').value.trim();
+    var peVal=document.getElementById('f-pe').value.trim();
+    var emVal=document.getElementById('f-email').value.trim();
+    var waVal=document.getElementById('f-wa').value.trim();
+    var reqEl=document.getElementById('contact-req-msg');
+    if((!coVal && !peVal) || (!emVal && !waVal)){
+      reqEl.textContent=T3('* يرجى إدخال اسمك أو اسم شركتك، والبريد الإلكتروني أو رقم الواتساب','* Please enter your name or company, and either an email or WhatsApp number','* تکایە ناوت یان ناوی کۆمپانیاکەت بنووسە، لەگەڵ ئیمەیل یان ژمارەی واتساپ');
+      reqEl.classList.add('show');
+      document.getElementById('f-co').scrollIntoView({behavior:'smooth',block:'center'});
+      return;
+    }
+    if(emVal && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emVal)){
+      reqEl.textContent=T3('* البريد الإلكتروني غير صحيح — تحقق من الصيغة (مثال: name@email.com)','* That email address looks invalid — please check the format (e.g. name@email.com)','* ئیمەیلەکە هەڵەیە — فۆرماتەکە بپشکنە (نموونە: name@email.com)');
+      reqEl.classList.add('show');
+      document.getElementById('f-email').focus();
+      document.getElementById('f-email').scrollIntoView({behavior:'smooth',block:'center'});
+      return;
+    }
+    if(waVal && waVal.replace(/[^0-9]/g,'').length<8){
+      reqEl.textContent=T3('* رقم الواتساب غير صحيح — يرجى إدخال رقم كامل مع رمز الدولة','* That WhatsApp number looks invalid — please include the full number with country code','* ژمارەی واتساپ هەڵەیە — تکایە ژمارەی تەواو لەگەڵ کۆدی وڵات بنووسە');
+      reqEl.classList.add('show');
+      document.getElementById('f-wa').focus();
+      document.getElementById('f-wa').scrollIntoView({behavior:'smooth',block:'center'});
+      return;
+    }
+    BIZ_SECTOR=secVal;
+    INFO.co=coVal||'—';
+    INFO.se=document.getElementById('f-se').value.trim()||getSectorName();
+    INFO.ci=document.getElementById('f-ci').value.trim()||'—';
+    INFO.pe=peVal||'—';
+    INFO.da=document.getElementById('f-da').value||new Date().toISOString().split('T')[0];
+    INFO.em=emVal||'—';
+    INFO.wa=waVal||'—';
+    if(!LEAD_CODE) LEAD_CODE=genLeadCode();
+    CUR=0; PAGE='survey'; saveProgress(); renderQ();
+    window.scrollTo({top:0,behavior:'smooth'});
+  };
+  wrap.appendChild(btn);
+  app.appendChild(wrap);
+}
+
+function resumeSaved(){
+  if(loadProgress()){ PAGE='survey'; renderQ(); window.scrollTo({top:0,behavior:'smooth'}); }
+}
+
+/* ═══════════════════════════════════════════════
+   PAGE 2 — SURVEY (with hint)
+═══════════════════════════════════════════════ */
+function renderQ(){
+  PAGE='survey';
+  var q=QS[CUR]; var tx=t(); var d=q[L];
+  var prog=Math.round((CUR/QS.length)*100);
+  var isUnc=CONF[CUR];
+  var hint=HINTS[CUR];
+  var oh='';
+  for(var i=0;i<d.o.length;i++){
+    var ch=ANS[CUR]===i;
+    oh+='<div class="opt'+(ch?' ch':'')+'" onclick="pick('+i+')"><span>'+d.o[i]+'</span>'+
+        '<div class="opt-dot">'+(ch?'<svg width="7" height="7"><circle cx="3.5" cy="3.5" r="3" fill="white"/></svg>':'')+'</div></div>';
+  }
+  document.getElementById('app').innerHTML=
+    (CUR===0 && LEAD_CODE ? '<div class="lead-code-badge">'+T3('رمزك الخاص لهذا التقييم','Your unique assessment code','کۆدی تایبەتی ئەم هەڵسەنگاندنە')+': <b dir="ltr" style="unicode-bidi:isolate">'+LEAD_CODE+'</b></div>' : '')+
+    '<div class="prog-wrap">'+
+      '<div class="prog-meta"><span>'+tx.secs[q.s]+'</span><span>'+minsLeft()+' '+tx.timeLeft+'</span></div>'+
+      '<div class="prog-track"><div class="prog-fill" style="width:'+prog+'%"></div></div>'+
+    '</div>'+
+    '<div class="sec-tag">'+tx.secs[q.s]+'<span style="opacity:.6;font-weight:400;margin-'+(L==='en'?'left':'right')+':6px">'+(q.s+1)+'/10</span></div>'+
+    '<div class="q-txt">'+d.q+'</div>'+
+    '<div class="opts">'+oh+'</div>'+
+    (hint?'<div class="q-hint">'+(L==='ar'?hint.ar:(L==='ku'?hint.ku:hint.en))+'</div>':'')+
+    '<div class="unc-row"><button class="btn-unc'+(isUnc?' on':'')+'" onclick="toggleUnc()">'+(isUnc?'&#10003; ':'')+tx.unsure+'</button></div>'+
+    '<div class="nav-row">'+
+      '<button class="btn-back" onclick="goBack()"'+(CUR===0?' disabled':'')+'>'+tx.prev+'</button>'+
+      '<span class="q-num">'+(CUR+1)+' / '+QS.length+'</span>'+
+      '<button class="btn-main" style="width:auto;padding:9px 22px" onclick="goNext()"'+(ANS[CUR]===null?' disabled':'')+'>'+
+        (CUR===QS.length-1?tx.finish:tx.next)+'</button>'+
+    '</div>'+
+    '<div class="save-note"><span class="save-dot"></span>'+T3('التقدم محفوظ تلقائياً','Progress auto-saved','پێشکەوتن خۆکارانە پاشەکەوت دەکرێت')+'</div>';
+}
+
+function toggleUnc(){ CONF[CUR]=!CONF[CUR]; renderQ(); }
+function pick(i){
+  ANS[CUR]=i; saveProgress(); renderQ();
+  setTimeout(function(){ if(CUR<QS.length-1&&!CONF[CUR]) goNext(); }, 300);
+}
+function goBack(){
+  if(CUR===0){ PAGE='size'; renderSize(); return; }
+  CUR--; renderQ(); window.scrollTo({top:0,behavior:'smooth'});
+}
+function goNext(){
+  if(ANS[CUR]===null) return;
+  if(CUR===QS.length-1){ renderSummary(); return; }
+  CUR++; renderQ(); window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ═══════════════════════════════════════════════
+   PAGE 3 — SUMMARY
+═══════════════════════════════════════════════ */
+function renderSummary(){
+  PAGE='summary';
+  var r=compute(); var tx=t(); var rc=col(r.ov);
+  var bench=getBench();
+  var diff=r.ov-bench.avg;
+  var diffTxt=Math.abs(diff)<3?tx.benchEqual:(diff>0?tx.benchAbove:tx.benchBelow)+' '+Math.abs(diff)+' '+tx.benchPts;
+  var diffCol=diff>=0?'#1D9E75':'#FF6B6B';
+  var sl=tx.sLbls;
+  var sorted=r.s.map(function(v,i){return {v:v,n:sl[i]};}).sort(function(a,b){return a.v-b.v;});
+  var w3=sorted.slice(0,3).map(function(x){
+    return '<div class="sum-weak-card"><div class="sum-weak-lbl">'+x.n+'</div><div class="sum-weak-val">'+Math.round(x.v)+'%</div></div>';
+  }).join('');
+  var yourP=Math.min(100,r.ov), avgP=Math.min(100,bench.avg);
+  var bbar='<div class="bench-bar"><div class="bench-yours" style="width:'+yourP+'%"></div><div class="bench-avg-line" style="left:'+avgP+'%"></div></div>'+
+    '<div style="display:flex;justify-content:space-between;font-size:9px;color:#888780;margin-bottom:.4rem">'+
+    '<span>0%</span><span style="color:#C07A00;font-weight:700">'+bench.lbl+': '+bench.avg+'%</span><span>100%</span></div>'+
+    '<div style="font-size:9px;color:#aaa;line-height:1.5;margin-bottom:.9rem">'+tx.benchSrc+'</div>';
+  var szIcon='';
+  if(BIZ_SIZE){var szArr=tx.sizes.filter(function(s){return s.id===BIZ_SIZE;});if(szArr.length) szIcon=szArr[0].icon+' '+szArr[0].lbl;}
+  var secName=getSectorName();
+  document.getElementById('app').innerHTML=
+    '<div class="sum-hero">'+
+      '<div style="font-size:11px;opacity:.5;margin-bottom:.4rem">'+(szIcon?szIcon+' &nbsp;·&nbsp; ':'')+secName+'</div>'+
+      '<div class="sum-score" style="color:'+rc+'">'+r.rawScore+'<span style="font-size:24px;font-weight:400;opacity:.8">/'+r.rawMax+'</span></div>'+
+      '<div class="sum-label">'+tx.sumTitle+' &nbsp;<span class="badge '+r.bc+'" style="vertical-align:middle;font-size:11px">'+r.ll+'</span></div>'+
+      '<div class="sum-bench" style="margin-top:4px;color:'+diffCol+'">'+diffTxt+'</div>'+
+      bbar+
+      '<div class="sum-desc">'+tx.sumDescMap[r.lk]+'</div>'+
+      '<div style="font-size:10px;opacity:.5;margin-bottom:5px;text-align:'+(L==='en'?'left':'right')+'">'+tx.sumWeakLbl+'</div>'+
+      '<div class="sum-weak">'+w3+'</div>'+
+      '<button class="sum-btn" onclick="openBooking()">&#128197; '+tx.sumCTA+'</button>'+
+      '<button class="sum-btn-sec" onclick="renderReport()">'+tx.sumFull+' &#8594;</button>'+
+      '<button class="sum-btn-sec" onclick="shareTeamSummary()">&#128172; '+tx.sumShareBtn+'</button>'+
+    '</div>';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ═══════════════════════════════════════════════
+   COMPUTE
+═══════════════════════════════════════════════ */
+function compute(){
+  var s=[
+    sc([0,1,2,3]),     sc([4,5,6,7]),     sc([8,9,10,11]),
+    sc([12,13,14,15]), sc([16,17,18,19]), sc([20,21,22,23]),
+    sc([24,25,26,27]), sc([28,29,30,31]), sc([32,33,34,35]),
+    sc([36,37,38,39])
+  ];
+  var wSum=0,wTot=0;
+  s.forEach(function(v,i){var w=SW[i];wSum+=v*w;wTot+=w;});
+  var ov=Math.round(wSum/wTot);
+  var rawTotal=0, rawMax=QS.length;
+  for(var ri=0;ri<QS.length;ri++){ if(ANS[ri]!=null) rawTotal += ANS[ri]/3; }
+  var rawScore=Math.round(rawTotal);
+  var tx=t();
+  var uncSet={};
+  for(var qi=0;qi<QS.length;qi++){if(CONF[qi])uncSet[QS[qi].s]=true;}
+  var uncSecs=Object.keys(uncSet).map(function(k){return tx.secs[parseInt(k)];});
+  var mi=ov<25?0:ov<40?1:ov<55?2:ov<70?3:4;
+  var mat=tx.mats[mi];
+  var matPct=Math.min(100,Math.round(mi/4*100+ov/10));
+  var vision=s[0], identity=s[1], digital=s[2], content=s[3], cx=s[4],
+      pricing=s[5], tools=s[6], loyalty=s[7], guide=s[8], promo=s[9];
+  var pi;
+  if(identity<45&&vision<45) pi=0;
+  else if(identity>=60&&digital<50) pi=1;
+  else if(digital>=45&&digital<70&&content<50) pi=2;
+  else if(vision>=60&&identity>=60&&digital>=55) pi=3;
+  else pi=4;
+  var prof=tx.profs[pi];
+  var lk=ov>=65?'E':ov>=40?'P':'S';
+  var bc=lk==='S'?'bs':lk==='P'?'bp':'be';
+  var ll=tx.lvls[lk];
+  var warns=[];
+  if(ANS[9]===0) warns.push('&#9888; '+T3('أكثر من نصف قنواتك الرقمية بلا نشاط منتظم — جمهورك ينساك تدريجياً','Over half your digital channels see no regular activity — your audience is gradually forgetting you','زیاتر لە نیوەی کەناڵە دیجیتاڵییەکانت هیچ چالاکییەکی ڕێکوپێکیان نییە — بینەرەکانت هەڵەوهەڵ لەبیرت دەکەن'));
+  if(vision<35&&ANS[1]===0) warns.push('&#9888; '+T3('لا رسالة تموضع واضحة — تنافس بالسعر فقط بلا أي تمايز','No clear positioning statement — you compete on price alone with no differentiation','هیچ ڕستەیەکی شوێنداری ڕوون نییە — تەنها بە نرخ ڕکابەری دەکەیت بەبێ هیچ جیاوازییەک'));
+  if(ANS[10]===0) warns.push('&#9888; '+T3('لا تقييمات إيجابية على الإطلاق تدعم مصداقيتك أمام عملاء جدد','No positive reviews at all to support your credibility with new customers','هیچ هەڵسەنگاندنێکی ئەرێنی نییە کە متمانەت لەبەردەم کڕیاری نوێدا بەهێز بکات'));
+  if(ANS[8]===0) warns.push('&#9888; '+T3('لا موقع إلكتروني احترافي يعكس هويتك — فرصة أولى انطباع تُهدر يومياً','No professional website reflecting your identity — a daily-wasted first-impression opportunity','هیچ ماڵپەڕێکی پیشەیی نییە کە ناسنامەکەت نیشان بدات — دەرفەتی یەکەم بۆچوون ڕۆژانە بەفیڕۆدەدرێت'));
+  if(vision<30) warns.push('&#9888; '+T3('لا رسالة أو هدف واضح للعلامة — كل قرار تسويقي عشوائي وردة فعل','No clear brand message or goal — every marketing decision is random and reactive','هیچ پەیام یان ئامانجێکی ڕوون بۆ براند نییە — هەموو بڕیارێکی بازاڕگەری هەڕەمەکی و ڕەوشتی وەڵامدانەوەیە'));
+  if(ANS[34]===0) warns.push('&#9888; '+T3('هوية العلامة كلها في ذهن شخص واحد — خطر حقيقي لو غادر','The entire brand identity lives in one person\'s head — a real risk if they leave','هەموو ناسنامەی براند تەنها لە مێشکی یەک کەسدایە — مەترسییەکی ڕاستەقینەیە ئەگەر بڕوات'));
+  if(promo<30) warns.push('&#9888; '+T3('لا ترويج أو إعلانات على الإطلاق — تعتمد كلياً على الحظ لجذب عملاء جدد','No promotion or advertising at all — relying entirely on luck to attract new customers','هیچ بانگهێشت یان ڕیکلامێک نییە — بە تەواوی پشت بە بەخت دەبەستیت بۆ ڕاکێشانی کڕیاری نوێ'));
+  var rfs=[];
+  if(vision<35)  rfs.push({t:T3('لا رسالة أو تموضع واضح للعلامة','No Clear Brand Message or Positioning','هیچ پەیام یان شوێنی ڕوونی براند نییە'),a:T3('اكتب جملة رسالة وجملة تموضع واضحتين تشرحان لماذا توجد شركتك ولماذا يختارك العميل','Write one clear mission sentence and one positioning sentence explaining why you exist and why customers choose you','ڕستەیەکی پەیام و ڕستەیەکی شوێنی ڕوون بنووسە کە ڕوون بکاتەوە بۆچی بوونت هەیە و بۆچی کڕیار هەڵبژاردنت دەکات')});
+  if(identity<35)rfs.push({t:T3('هوية بصرية ومطبوعات غير متسقة','Inconsistent Visual Identity & Print Materials','ناسنامەی بینراو و چاپکراوە ناڕێکەکان'),a:T3('وحّد الألوان والخطوط والمطبوعات في كل قنواتك هذا الأسبوع','Unify colors, fonts, and printed materials across all your channels this week','ئەم هەفتەیە ڕەنگ و فۆنت و چاپکراوەکان لە هەموو کەناڵەکانتدا یەکگرتوو بکە')});
+  if(digital<35) rfs.push({t:T3('حضور رقمي ضعيف أو غير منتظم','Weak or Inconsistent Digital Presence','بوونی دیجیتاڵی لاواز یان ناڕێک'),a:T3('احصر كل حساباتك الرقمية وحدد أيها يحتاج تفعيلاً فورياً','List every digital account and identify which needs immediate activation','هەموو هەژمارە دیجیتاڵییەکانت لیست بکە و دیاری بکە کامیان پێویستی بە چالاککردنی خێرایە')});
+  if(content<35) rfs.push({t:T3('لا خطة محتوى أو حملات منتظمة','No Regular Content or Campaign Plan','هیچ پلانێکی ناوەڕۆک یان کەمپینی ڕێکوپێک نییە'),a:T3('ضع خطة نشر بسيطة لأسبوعين قادمين: ماذا، أين، متى','Draft a simple posting plan for the next two weeks: what, where, when','پلانێکی سادەی بڵاوکردنەوە بۆ دوو هەفتەی داهاتوو دابنێ: چی، لەکوێ، کەی')});
+  if(cx<35)      rfs.push({t:T3('تجربة عميل غير متسقة ولا حضور فعلي في الفعاليات','Inconsistent Customer Experience & No Event Presence','ئەزموونی کڕیاری ناڕێک و هیچ بوونێکی چالاکی نییە'),a:T3('وثّق بروتوكولاً بسيطاً لكيفية تعامل الموظفين مع العملاء','Document a simple protocol for how staff should engage customers','پرۆتۆکۆلێکی سادە دۆکیومێنت بکە بۆ چۆنیەتی مامەڵەکردنی کارمەندان لەگەڵ کڕیار')});
+  if(pricing<35&&ANS[20]===0)rfs.push({t:T3('تسعير بلا تبرير واضح للقيمة','Pricing Without Clear Value Justification','نرخنان بەبێ هۆکاری ڕوون بۆ بەها'),a:T3('اكتب سبباً واحداً واضحاً يبرر سعرك أمام المنافس الأرخص','Write one clear reason that justifies your price against the cheaper competitor','هۆکارێکی ڕوون بنووسە کە نرخەکەت لەبەردەم ڕکابەری هەرزانتردا بسەلمێنێت')});
+  if(tools<35)   rfs.push({t:T3('أدوات غير كافية لإدارة العلامة','Insufficient Brand Management Tools','ئامرازی نەبەسە بۆ بەڕێوەبردنی براند'),a:T3('اعتمد قالباً واحداً موحداً وأداة جدولة بسيطة هذا الأسبوع','Adopt one unified template and a simple scheduling tool this week','ئەم هەفتەیە یەک قاڵبی یەکگرتوو و ئامرازێکی سادەی خشتەکردن هەڵبژێرە')});
+  if(loyalty<35) rfs.push({t:T3('لا جاهزية فعلية لولاء العملاء أو نمو العلامة','No Real Readiness for Customer Loyalty or Brand Growth','هیچ ئامادەیی ڕاستەقینە بۆ دڵسۆزی کڕیار یان گەشەی براند نییە'),a:T3('حدد ميزانية تقريبية لتطوير علامتك خلال الأشهر الثلاثة القادمة','Set an approximate budget for developing your brand over the next 3 months','بودجەیەکی نزیک دابنێ بۆ گەشەپێدانی براندەکەت لە ماوەی سێ مانگی داهاتوو')});
+  if(guide<35)   rfs.push({t:T3('لا دليل علامة تجارية موثق','No Documented Brand Guidelines','هیچ ڕێبەری براندی دۆکیومێنتکراو نییە'),a:T3('وثّق الشعار والألوان والخطوط الأساسية في صفحة واحدة هذا الأسبوع','Document your logo, colors, and core fonts on one page this week','ئەم هەفتەیە لۆگۆ و ڕەنگ و فۆنتە بنەڕەتییەکان لە یەک لاپەڕەدا دۆکیومێنت بکە')});
+  if(promo<35)   rfs.push({t:T3('لا ترويج أو إعلانات فعلية','No Real Promotion or Advertising','هیچ بانگهێشت یان ڕیکلامی ڕاستەقینە نییە'),a:T3('جرّب ميزانية إعلانية بسيطة هذا الشهر واختبر النتيجة على قناة واحدة','Try a small advertising budget this month and test the result on one channel','ئەم مانگە بودجەیەکی سادەی ڕیکلام تاقی بکەرەوە و ئەنجامەکە لەسەر یەک کەناڵ بپشکنە')});
+  var opps=[];
+  if(identity<45&&digital>=55)opps.push({t:T3('حضور رقمي جيد بهوية غير موحدة','Good Digital Presence with an Unpolished Identity','بوونی دیجیتاڵی باش بەڵام ناسنامەی ناڕێک'),a:T3('حضورك الرقمي جيد — وحّد هويتك البصرية عبر القنوات والمطبوعات لتضاعف الأثر','Your digital presence is solid — unify your visual identity across channels and print to double the impact','بوونی دیجیتاڵیت باشە — ناسنامەی بینراوت لە کەناڵ و چاپکراوەکاندا یەکگرتوو بکە بۆ دووبارەکردنی کاریگەری')});
+  if(digital<45&&content>=55)opps.push({t:T3('خطة محتوى جيدة بلا قنوات كافية','Good Content Plan Missing Enough Channels','پلانی ناوەڕۆکی باش بەڵام کەناڵی بەس نییە'),a:T3('لديك خطة محتوى جيدة — الفرصة الآن في بناء موقع وحسابات رقمية تليق بها','Your content plan is strong — the opportunity now is building a website and accounts worthy of it','پلانی ناوەڕۆکت باشە — ئێستا دەرفەت لەوەدایە ماڵپەڕ و هەژمارێکی دیجیتاڵی شایستەی بنیات بنێیت')});
+  if(cx<45&&pricing>=55)opps.push({t:T3('قيمة مُدركة جيدة بتجربة عميل غير مكتملة','Good Perceived Value with an Incomplete Customer Experience','بەهای هەستپێکراوی باش بەڵام ئەزموونی کڕیار ناتەواوە'),a:T3('عملاؤك يرون قيمتك — ثبّت هذا الانطباع بتجربة خدمة وفعاليات متسقة','Customers already see your value — lock it in with a consistent service and event experience','کڕیارەکانت بەهاکەت دەبینن — ئەم بۆچوونە جێگیر بکە بە ئەزموونی خزمەتگوزاری و چالاکی یەکگرتوو')});
+  if(tools<45&&content>=55)opps.push({t:T3('محتوى جيد بلا أدوات تستدام','Good Content Without Sustainable Tools','ناوەڕۆکی باش بەڵام بەبێ ئامرازی بەردەوام'),a:T3('لديك محتوى جيد — أضف قوالب وجدولة لتوفير الوقت والحفاظ على الاتساق','Your content is good — add templates and scheduling to save time and stay consistent','ناوەڕۆکت باشە — قاڵب و خشتەکردن زیاد بکە بۆ پاشەکەوتکردنی کات و پاراستنی یەکگرتوویی')});
+  if(guide<45&&identity>=55)opps.push({t:T3('هوية جيدة غير موثقة','Good Identity That Isn\'t Documented','ناسنامەیەکی باش بەڵام دۆکیومێنت نەکراوە'),a:T3('هويتك البصرية جيدة — وثّقها في دليل واحد لتحميها من التشتت مستقبلاً','Your visual identity is solid — document it in one guide to protect it from drifting later','ناسنامەی بینراوت باشە — لە یەک ڕێبەردا دۆکیومێنتی بکە بۆ پاراستنی لە پەرتەوازەبوون لە داهاتوودا')});
+  if(promo<45&&identity>=55)opps.push({t:T3('هوية جاهزة للإعلان عنها','Identity Ready to Be Advertised','ناسنامەیەک کە ئامادەیە بۆ ڕیکلامکردن'),a:T3('هويتك جاهزة بصرياً — استثمرها الآن في حملة إعلانية مدفوعة تصل لعملاء جدد','Your identity is visually ready — invest it now in a paid ad campaign that reaches new customers','ناسنامەکەت لە ڕووی بینراوەوە ئامادەیە — ئێستا لە کەمپینێکی ڕیکلامی پارەدراودا وەبەری بهێنە کە دەگاتە کڕیاری نوێ')});
+  var pains=[];
+  var painMap=[
+    [vision<50,T3('العلامة تُدار بلا رسالة أو تموضع واضح — كل قرار تسويقي ردة فعل','The brand is managed without a clear message or positioning — every marketing decision is reactive','براندەکە بەبێ پەیام یان شوێنی ڕوون بەڕێوە دەچێت — هەموو بڕیارێکی بازاڕگەری ڕەوشتی وەڵامدانەوەیە')],
+    [identity<50,T3('الهوية البصرية والمطبوعات غير متسقة — لا صورة موحدة للعلامة','Visual identity and print materials are inconsistent — no unified brand image','ناسنامەی بینراو و چاپکراوەکان ناڕێکن — هیچ وێنەیەکی یەکگرتووی براند نییە')],
+    [digital<50,T3('حضور رقمي ضعيف أو متقطع — فرص وصول تُهدر يومياً','Weak or intermittent digital presence — daily wasted reach opportunities','بوونی دیجیتاڵی لاواز یان بڕاوبڕاوە — دەرفەتی گەیشتن ڕۆژانە بەفیڕۆدەدرێت')],
+    [content<50,T3('لا خطة محتوى أو حملات واضحة — النشر عشوائي بلا استراتيجية','No clear content or campaign plan — posting is random with no strategy','هیچ پلانێکی ناوەڕۆک یان کەمپینی ڕوون نییە — بڵاوکردنەوە هەڕەمەکییە بەبێ ستراتیژ')],
+    [cx<50,T3('تجربة العميل غير متسقة ولا حضور في الفعاليات أو المعارض','Customer experience is inconsistent, with no presence at events or exhibitions','ئەزموونی کڕیار ناڕێکە و هیچ بوونێک لە چالاکی یان پێشانگاکاندا نییە')],
+    [pricing<50,T3('تسعير بلا تبرير واضح للقيمة — هامش يتآكل أمام المنافسة السعرية','Pricing without clear value justification — margin erodes under price competition','نرخنان بەبێ هۆکاری ڕوون بۆ بەها — قازانج لەبەردەم ڕکابەری نرخدا کەم دەبێتەوە')],
+    [tools<50,T3('أدوات غير كافية — وقت يُهدر يومياً في إنتاج محتوى بلا اتساق','Insufficient tools — time wasted daily producing inconsistent content','ئامرازی نەبەسە — کات ڕۆژانە بەفیڕۆدەدرێت لە بەرهەمهێنانی ناوەڕۆکی ناڕێک')],
+    [loyalty<50,T3('لا جاهزية فعلية لبناء ولاء العملاء أو توسيع العلامة','No real readiness to build customer loyalty or expand the brand','هیچ ئامادەیی ڕاستەقینە بۆ بنیاتنانی دڵسۆزی کڕیار یان فراوانکردنی براند نییە')],
+    [guide<50,T3('لا دليل علامة موثق — معرفة الهوية محصورة في رأس شخص واحد','No documented brand guide — identity knowledge is locked in one person\'s head','هیچ ڕێبەری براندی دۆکیومێنتکراو نییە — زانیاری ناسنامە تەنها لە مێشکی یەک کەسدایە')],
+    [promo<50,T3('لا ترويج أو إعلانات فعلية — النمو يعتمد على الحظ لا على خطة','No real promotion or advertising — growth depends on luck, not a plan','هیچ بانگهێشت یان ڕیکلامی ڕاستەقینە نییە — گەشەکردن پشت بە بەخت دەبەستێت نەک پلان')]
+  ];
+  painMap.forEach(function(p){if(p[0])pains.push(p[1]);});
+  var areaNames=[
+    [T3('الرؤية والتموضع','Vision & Positioning','ڕوانگە و شوێنی بازاڕ'),T3('رسالة واضحة + تموضع مميز + سبب واضح لاختيارك','Clear mission + strong positioning + a clear reason to choose you','پەیامێکی ڕوون + شوێنی بەهێز + هۆکارێکی ڕوون بۆ هەڵبژاردنت')],
+    [T3('الهوية البصرية والمطبوعات','Visual Identity & Print Materials','ناسنامەی بینراو و چاپکراوەکان'),T3('شعار احترافي + ألوان وخطوط موحدة + مطبوعات محدثة','Professional logo + unified colors and fonts + updated print materials','لۆگۆیەکی پیشەیی + ڕەنگ و فۆنتی یەکگرتوو + چاپکراوەی نوێکراوە')],
+    [T3('الحضور الرقمي والموقع','Digital Presence & Website','بوونی دیجیتاڵی و ماڵپەڕ'),T3('موقع احترافي + حسابات نشطة + تقييمات إيجابية','Professional website + active accounts + positive reviews','ماڵپەڕێکی پیشەیی + هەژماری چالاک + هەڵسەنگاندنی ئەرێنی')],
+    [T3('المحتوى والتفاعل العضوي','Organic Content & Engagement','ناوەڕۆک و کارلێککردنی سروشتی'),T3('خطة محتوى + معرفة أفضل أنواع المحتوى أداءً + رد سريع على الجمهور','Content plan + knowing which content performs best + fast audience response','پلانی ناوەڕۆک + زانینی باشترین جۆری ناوەڕۆک + وەڵامدانەوەی خێرا بۆ بینەران')],
+    [T3('تجربة العميل والفعاليات','Customer Experience & Events','ئەزموونی کڕیار و چالاکییەکان'),T3('تجربة متسقة + بروتوكول خدمة + حضور فعلي في الفعاليات','Consistent experience + service protocol + real presence at events','ئەزموونی یەکگرتوو + پرۆتۆکۆلی خزمەتگوزاری + بوونی ڕاستەقینە لە چالاکییەکاندا')],
+    [T3('التسعير والقيمة المُدركة','Pricing & Perceived Value','نرخنان و بەهای هەستپێکراو'),T3('قيمة مبررة + تموضع مميز + قدرة على رفع الأسعار','Justified value + premium positioning + ability to raise prices','بەهای سەلماندراو + شوێنی تایبەت + توانای بەرزکردنەوەی نرخ')],
+    [T3('الأدوات والتقنية','Brand Tools & Technology','ئامراز و تەکنەلۆجیا'),T3('قوالب جاهزة + جدولة منتظمة + بيانات منظمة','Ready templates + regular scheduling + organized data','قاڵبی ئامادە + خشتەکردنی ڕێکوپێک + داتای ڕێکخراو')],
+    [T3('الولاء والجاهزية للنمو','Loyalty & Growth Readiness','دڵسۆزی و ئامادەیی بۆ گەشەکردن'),T3('عملاء أوفياء + ميزانية جاهزة + استعداد لبناء فريق','Loyal customers + ready budget + readiness to build a team','کڕیاری دڵسۆز + بودجەی ئامادە + ئامادەیی بۆ بنیاتنانی تیم')],
+    [T3('توثيق دليل العلامة','Brand Guidelines Documentation','دۆکیومێنتکردنی ڕێبەری براند'),T3('دليل مكتوب + قوالب موحدة + استقلالية عن شخص واحد','Written guide + unified templates + independence from one person','ڕێبەرێکی نووسراو + قاڵبی یەکگرتوو + سەربەخۆیی لە یەک کەس')],
+    [T3('الترويج والإعلانات','Promotion & Advertising','بانگهێشت و ڕیکلام'),T3('إعلانات مدفوعة + إعلانات تقليدية + عروض ترويجية + قياس العائد','Paid ads + traditional advertising + promotional offers + ROI measurement','ڕیکلامی پارەدراو + ڕیکلامی نەریتی + پێشنیاری بازرگانی + پێوانەی گەڕانەوە')]
+  ];
+  var pris=s.map(function(v,i){return {v:v,n:areaNames[i][0],a:areaNames[i][1]};}).sort(function(a,b){return a.v-b.v;});
+  var svcs=[];
+  if(vision<55)svcs.push({icon:'🧭',n:T3('استشارة تموضع واستراتيجية العلامة','Brand Positioning & Strategy Consulting','ڕاوێژکاری شوێن و ستراتیژی براند'),d:T3('تشخيص الفجوات + رسالة وتموضع واضحان + خطة تنفيذ عملية','Gap diagnosis + clear mission & positioning + practical implementation plan','دۆزینەوەی کێشەکان + پەیام و شوێنی ڕوون + پلانی جێبەجێکردنی کرداری')});
+  if(identity<55)svcs.push({icon:'🎨',n:T3('تصميم الهوية البصرية وتنفيذها في المطبوعات','Visual Identity Design & Print Execution','دیزاینی ناسنامەی بینراو و جێبەجێکردنی لە چاپکراوەکاندا'),d:T3('شعار وهوية بصرية احترافية + تنفيذها على بطاقات وبروشورات وتغليف عبر مطبعتنا','Professional logo & visual identity, executed on cards, brochures, and packaging through our in-house print shop','لۆگۆ و ناسنامەی بینراوی پیشەیی + جێبەجێکردنی لەسەر کارت و بروشور و پاکەت لە ڕێگەی چاپخانەکەمانەوە')});
+  if(digital<55)svcs.push({icon:'💻',n:T3('بناء موقع إلكتروني وحضور رقمي','Website Build & Digital Presence','دروستکردنی ماڵپەڕ و بوونی دیجیتاڵی'),d:T3('موقع وحسابات رقمية احترافية عبر فريق البرمجة والتصميم لدينا','Professional website and digital accounts, built by our in-house software & design team','ماڵپەڕ و هەژماری دیجیتاڵی پیشەیی، دروستکراو لەلایەن تیمی سۆفتوێر و دیزاینەکەمانەوە')});
+  if(content<55)svcs.push({icon:'📅',n:T3('إدارة محتوى وتفاعل عضوي','Organic Content & Engagement Management','بەڕێوەبردنی ناوەڕۆک و کارلێککردنی سروشتی'),d:T3('خطة محتوى ومحتوى بصري احترافي مُدار عبر شريكنا المتخصص بالتسويق','Content plan and professional visual content managed through our specialized marketing alliance partner','پلانی ناوەڕۆک و ناوەڕۆکی بینراوی پیشەیی، بەڕێوەبراو لە ڕێگەی هاوبەشە تایبەتمەندەکەمانی بازاڕگەریەوە')});
+  if(cx<55)svcs.push({icon:'🎪',n:T3('تصميم وتنظيم فعاليات ومعارض','Event & Exhibition Design','دیزاین و ڕێکخستنی چالاکی و پێشانگا'),d:T3('فعاليات ومعارض تعزز حضورك الميداني عبر قسم الفعاليات لدينا','Events and exhibitions that reinforce your on-ground presence, through our in-house events team','چالاکی و پێشانگا کە بوونی مەیدانیت بەهێز دەکات، لە ڕێگەی بەشی چالاکیەکانمانەوە')});
+  if(pricing<55)svcs.push({icon:'💰',n:T3('استشارة تسعير وتموضع قيمي','Pricing & Value Positioning Consulting','ڕاوێژکاری نرخنان و شوێنی بەها'),d:T3('تبرير واضح للسعر + تموضع مميز + رسائل تُظهر القيمة الحقيقية','Clear price justification + premium positioning + value-driven messaging','سەلماندنی ڕوون بۆ نرخ + شوێنی تایبەت + پەیامی بەرگری لە بەهای ڕاستەقینە')});
+  if(tools<55)svcs.push({icon:'⚙️',n:T3('أنظمة وأتمتة لإدارة المحتوى والعلامة','Systems & Automation for Brand & Content Management','سیستەم و ئۆتۆماتیک بۆ بەڕێوەبردنی براند و ناوەڕۆک'),d:T3('قوالب وأدوات جدولة وأتمتة عبر فريق البرمجيات لدينا','Templates, scheduling, and automation tools built by our software team','قاڵب و ئامرازی خشتەکردن و ئۆتۆماتیک، دروستکراو لەلایەن تیمی سۆفتوێرەکەمانەوە')});
+  if(loyalty<55)svcs.push({icon:'💎',n:T3('خطة نمو وتوسع العلامة','Brand Growth & Scaling Plan','پلانی گەشەکردن و فراوانبوونی براند'),d:T3('خطة وميزانية عملية لتوسيع علامتك بثقة','A practical plan and budget to expand your brand with confidence','پلان و بودجەیەکی کرداری بۆ فراوانکردنی براندەکەت بە متمانەوە')});
+  if(guide<55)svcs.push({icon:'📘',n:T3('توثيق دليل هوية العلامة الكامل','Full Brand Guidelines Documentation','دۆکیومێنتکردنی ڕێبەری تەواوی ناسنامەی براند'),d:T3('دليل هوية شامل يوثق شعارك وألوانك وقوالبك بشكل احترافي','A comprehensive brand guide professionally documenting your logo, colors, and templates','ڕێبەرێکی ناسنامەی گشتگیر کە بە پیشەیی لۆگۆ و ڕەنگ و قاڵبەکانت دۆکیومێنت دەکات')});
+  if(promo<55)svcs.push({icon:'📢',n:T3('إدارة إعلانات وترويج مدفوع','Paid Advertising & Promotion Management','بەڕێوەبردنی ڕیکلام و بانگهێشتی پارەدراو'),d:T3('إعلانات رقمية وتقليدية وعروض ترويجية مُدارة عبر شريكنا المتخصص بالتسويق','Digital and traditional ads plus promotional offers, managed through our specialized marketing alliance partner','ڕیکلامی دیجیتاڵی و نەریتی و پێشنیاری بازرگانی، بەڕێوەبراو لە ڕێگەی هاوبەشە تایبەتمەندەکەمانی بازاڕگەریەوە')});
+  if(svcs.length===0)svcs.push({icon:'🌟',n:T3('تسريع التمايز والتوسع','Accelerating Differentiation & Scale','خێراکردنی جیاوازی و فراوانبوون'),d:T3('تعزيز متقدم للتمايز + تكامل كامل بين الهوية والمطبوعات والرقمي والفعاليات','Advanced differentiation boost + full integration across identity, print, digital, and events','بەهێزکردنی پێشکەوتووی جیاوازی + یەکگرتوویی تەواو لە نێوان ناسنامە و چاپ و دیجیتاڵ و چالاکییەکاندا')});
+  var steps=T3([
+    'اكتب جملة رسالة وجملة تموضع واضحتين لعلامتك خلال أسبوعين',
+    'وحّد الألوان والخطوط المستخدمة في موقعك وسوشيال ميديا ومطبوعاتك هذا الأسبوع',
+    'راجع كل حساباتك الرقمية وحدد أيها يحتاج تفعيلاً أو تحديثاً فورياً',
+    'ضع خطة نشر بسيطة لأسبوعين قادمين: ماذا، أين، متى',
+    'وثّق بروتوكولاً بسيطاً لكيفية تعامل موظفيك مع العملاء بما يعكس هويتك',
+    'اطلب من 3 عملاء تعليقاً صادقاً عن انطباعهم عن علامتك ومطبوعاتك',
+    'اجمع الشعار والألوان والخطوط الأساسية في مجلد واحد منظم هذا الأسبوع',
+    'حدد مؤشراً واحداً تريد رؤيته شهرياً (وعي، تفاعل، مبيعات) وابدأ بتتبعه',
+    'جرّب حملة إعلانية مدفوعة صغيرة هذا الشهر على قناة واحدة وقِس نتيجتها بدقة',
+    'خصص ساعة أسبوعياً لمراجعة كيف تبدو علامتك في السوق بدلاً من التفاصيل اليومية فقط'
+  ],[
+    'Write one clear mission sentence and one positioning sentence for your brand within two weeks',
+    'Unify the colors and fonts used on your website, social media, and print materials this week',
+    'Review every digital account and identify which needs immediate activation or updating',
+    'Draft a simple posting plan for the next two weeks: what, where, when',
+    'Document a simple protocol for how staff should engage customers, reflecting your identity',
+    'Ask 3 customers for honest feedback on their impression of your brand and print materials',
+    'Gather your logo, colors, and core fonts into one organized folder this week',
+    'Pick one metric you want to see monthly (awareness, engagement, sales) and start tracking it',
+    'Try a small paid ad campaign this month on one channel and measure the result precisely',
+    'Dedicate one hour weekly to reviewing how your brand looks in the market instead of only daily details'
+  ],[
+    'ڕستەیەکی پەیام و ڕستەیەکی شوێنی ڕوون بۆ براندەکەت بنووسە لە ماوەی دوو هەفتەدا',
+    'ئەم هەفتەیە ڕەنگ و فۆنتی بەکارهاتوو لە ماڵپەڕ و میدیای کۆمەڵایەتی و چاپکراوەکانت یەکگرتوو بکە',
+    'هەموو هەژمارە دیجیتاڵییەکانت پێداچوونەوەیان بکە و دیاری بکە کامیان پێویستی بە چالاککردن یان نوێکردنەوەی خێرایە',
+    'پلانێکی سادەی بڵاوکردنەوە بۆ دوو هەفتەی داهاتوو دابنێ: چی، لەکوێ، کەی',
+    'پرۆتۆکۆلێکی سادە دۆکیومێنت بکە بۆ چۆنیەتی مامەڵەکردنی کارمەندانت لەگەڵ کڕیار کە ناسنامەکەت نیشان بدات',
+    'داوا لە ٣ کڕیار بکە بۆچوونێکی ڕاستگۆیانە دەربارەی بۆچوونیان لەسەر براند و چاپکراوەکانت بدەن',
+    'ئەم هەفتەیە لۆگۆ و ڕەنگ و فۆنتە بنەڕەتییەکانت لە یەک فۆڵدەری ڕێکخراودا کۆبکەرەوە',
+    'یەک پێوانە هەڵبژێرە کە دەتەوێت مانگانە ببینیت (ئاگایی، کارلێک، فرۆشتن) و دەستبکە بە شوێنکەوتنی',
+    'ئەم مانگە کەمپینێکی ڕیکلامی پارەدراوی بچووک لەسەر یەک کەناڵ تاقی بکەرەوە و ئەنجامەکەی بە وردی بپێوە',
+    'کاتژمێرێک لە هەفتەیەکدا تەرخان بکە بۆ پێداچوونەوە بەوەی براندەکەت چۆن لە بازاڕدا دەردەکەوێت لە جیاتی وردەکاریی ڕۆژانە تەنها'
+  ]);
+  return {s:s,ov:ov,rawScore:rawScore,rawMax:rawMax,mat:mat,matPct:matPct,prof:prof,lk:lk,bc:bc,ll:ll,
+    warns:warns,rfs:rfs,opps:opps,pains:pains,pris:pris,svcs:svcs,steps:steps,uncSecs:uncSecs};
+}
+
+function renderReport(){
+  PAGE='report';
+  var r=compute(); var tx=t();
+  var levelLabel=tx.lvls[r.lk];
+  var circ=2*Math.PI*28, fl=circ*(1-r.ov/100), rc=col(r.ov);
+  var oD=getSectorPersona(r.ov, r.lk, BIZ_SECTOR, BIZ_SIZE);
+  var cg='';
+  if(INFO.co!=='—')cg+='<div class="cov-f"><span>'+tx.flco+'</span>'+INFO.co+'</div>';
+  var secName=getSectorName();
+  if(secName)cg+='<div class="cov-f"><span>'+T3('القطاع','Sector','بوار')+'</span>'+secName+'</div>';
+  else if(INFO.se!=='—')cg+='<div class="cov-f"><span>'+tx.flse+'</span>'+INFO.se+'</div>';
+  if(INFO.ci!=='—')cg+='<div class="cov-f"><span>'+tx.flci+'</span>'+INFO.ci+'</div>';
+  if(INFO.pe!=='—')cg+='<div class="cov-f"><span>'+tx.flpe+'</span>'+INFO.pe+'</div>';
+  cg+='<div class="cov-f"><span>'+tx.flda+'</span>'+fd(INFO.da)+'</div>';
+  if(BIZ_SIZE){var szF=tx.sizes.filter(function(s){return s.id===BIZ_SIZE;});if(szF.length)cg+='<div class="cov-f"><span>'+T3('حجم العمل','Size','قەبارە')+'</span>'+szF[0].icon+' '+szF[0].lbl+'</div>';}
+  var bench=getBench();
+  var diff=r.ov-bench.avg;
+  var diffC=diff>=0?'#1D9E75':'#A32D2D';
+  var benchNote='<div class="bench-chip">'+tx.benchLbl+': '+bench.lbl+'&nbsp;|&nbsp;<span style="color:'+diffC+';font-weight:700">'+(diff>=0?'+':'')+diff+' '+tx.benchPts+'</span></div>'+
+    '<div style="font-size:9px;color:var(--t3);line-height:1.5;margin-bottom:.6rem">'+tx.benchSrc+'</div>';
+  var scH='';
+  tx.sLbls.forEach(function(lbl,i){
+    var v=r.s[i],c=col(v),w=Math.min(100,v)+'%';
+    var unc=CONF.some(function(cf,qi){return cf&&QS[qi].s===i;});
+    scH+='<div class="sc-card'+(unc?' unc':'')+'">'+
+      (unc?'<div class="sc-dot"></div>':'')+
+      '<div class="sc-lbl">'+lbl+'</div>'+
+      '<div class="sc-bar"><div class="sc-fill" style="width:'+w+';background:'+c+'"></div></div>'+
+      '<div class="sc-val" style="color:'+c+'">'+slbl(v)+'</div></div>';
+  });
+  var N=10,cx=200,cy=200,R=120,LR=150,pts=[];
+  for(var ii=0;ii<N;ii++){
+    var ang=(ii/N)*2*Math.PI-Math.PI/2;
+    pts.push({
+      dx:cx+(r.s[ii]/100)*R*Math.cos(ang),dy:cy+(r.s[ii]/100)*R*Math.sin(ang),
+      lx:cx+LR*Math.cos(ang),ly:cy+LR*Math.sin(ang),
+      gx:cx+R*Math.cos(ang),gy:cy+R*Math.sin(ang)
+    });
+  }
+  var gH='',aH='',pPts='',lH='',dH='';
+  [25,50,75,100].forEach(function(pct){
+    var rp=(pct/100)*R,gp=[];
+    for(var ii=0;ii<N;ii++){var a=(ii/N)*2*Math.PI-Math.PI/2;gp.push((cx+rp*Math.cos(a)).toFixed(1)+','+(cy+rp*Math.sin(a)).toFixed(1));}
+    gH+='<polygon points="'+gp.join(' ')+'" fill="none" stroke="#E5E3DC" stroke-width="'+(pct===100?1.5:1)+'"/>';
+    if(pct===50||pct===100)lH+='<text x="'+(cx+4)+'" y="'+(cy-rp+4)+'" font-size="7" fill="#bbb">'+pct+'%</text>';
+  });
+  pts.forEach(function(p){aH+='<line x1="'+cx+'" y1="'+cy+'" x2="'+p.gx.toFixed(1)+'" y2="'+p.gy.toFixed(1)+'" stroke="#E5E3DC" stroke-width="1"/>';});
+  pts.forEach(function(p){pPts+=p.dx.toFixed(1)+','+p.dy.toFixed(1)+' ';});
+  var sl2=tx.sLbls.map(function(s){return s.length>5?s.substring(0,5):s;});
+  pts.forEach(function(p,i){
+    var anc=p.lx<cx-5?'end':p.lx>cx+5?'start':'middle';
+    var ly=p.ly+(p.ly<cy-5?-5:p.ly>cy+5?12:4);
+    lH+='<text x="'+p.lx.toFixed(1)+'" y="'+ly.toFixed(1)+'" font-size="8" fill="#5F5E5A" text-anchor="'+anc+'" font-family="inherit">'+sl2[i]+'</text>';
+  });
+  pts.forEach(function(p,i){dH+='<circle cx="'+p.dx.toFixed(1)+'" cy="'+p.dy.toFixed(1)+'" r="3.5" fill="'+col(r.s[i])+'" stroke="white" stroke-width="1.5"/>';});
+  var radar='<svg viewBox="0 0 400 400" width="100%" style="max-width:340px">'+gH+aH+'<polygon points="'+pPts+'" fill="#E8522A18" stroke="#E8522A" stroke-width="2"/>'+lH+dH+'</svg>';
+  var wH=r.warns.length?'<div class="warn-box"><b>&#9889; '+tx.warnT+'</b>'+r.warns.join('<br>')+'</div>':'';
+  var uH='';
+  if(r.uncSecs.length){
+    uH='<div class="warn-box"><b>'+tx.uncT+'</b><div style="font-size:11px;margin-bottom:.5rem">'+tx.uncSub+'</div>'+
+      r.uncSecs.map(function(s){return '<span style="display:inline-block;margin:2px;background:#FEF3C7;border:1px solid #F5D98B;border-radius:6px;padding:2px 8px;font-size:11px;color:#6B4A00">'+s+'</span>';}).join('')+'</div>';
+  }
+  var rfH='';
+  if(r.rfs.length){rfH='<div class="sec-hd">'+tx.rfT+'</div><div class="rf-grid">';r.rfs.forEach(function(f){rfH+='<div class="rf-card"><div class="rf-t">'+f.t+'</div><div class="rf-a">'+f.a+'</div></div>';});rfH+='</div>';}
+  var opH='';
+  if(r.opps.length){opH='<div class="sec-hd">'+tx.oppT+'</div><div class="opp-grid">';r.opps.forEach(function(o){opH+='<div class="opp-card"><div class="opp-t">'+o.t+'</div><div class="opp-a">'+o.a+'</div></div>';});opH+='</div>';}
+  var paH=r.pains.map(function(p){return '<div class="pain-row"><div class="pain-dot"></div><span>'+p+'</span></div>';}).join('');
+  var prH='<table class="pri-tbl"><thead><tr><th>'+tx.pA+'</th><th>'+tx.pI+'</th><th>'+tx.pAc+'</th></tr></thead><tbody>';
+  r.pris.forEach(function(p){var ic=p.v<40?'ih':p.v<60?'im':'il';prH+='<tr><td>'+p.n+'</td><td class="'+ic+'">'+(p.v<40?tx.hi:p.v<60?tx.mi:tx.li)+'</td><td>'+p.a+'</td></tr>';});
+  prH+='</tbody></table>';
+  var svH='<div class="svc-grid">';r.svcs.forEach(function(s){svH+='<div class="svc-card"><div class="svc-icon">'+s.icon+'</div><div class="svc-t">'+s.n+'</div><div class="svc-d">'+s.d+'</div></div>';});svH+='</div>';
+  var plH='<div class="plan-grid">'+
+    '<div class="plan-card"><span class="plan-m">'+tx.p1m+'</span><div class="plan-t">'+tx.p1t+'</div><div class="plan-k">'+tx.p1k+'</div></div>'+
+    '<div class="plan-card"><span class="plan-m">'+tx.p2m+'</span><div class="plan-t">'+tx.p2t+'</div><div class="plan-k">'+tx.p2k+'</div></div>'+
+    '<div class="plan-card"><span class="plan-m">'+tx.p3m+'</span><div class="plan-t">'+tx.p3t+'</div><div class="plan-k">'+tx.p3k+'</div></div>'+
+  '</div>';
+  var spH=r.steps.map(function(s,i){return '<div class="step-row"><span class="step-n">'+(i+1)+'.</span><span>'+s+'</span></div>';}).join('');
+  var wk=tx.sLbls.map(function(n,i){return {n:n,v:r.s[i]};}).sort(function(a,b){return a.v-b.v;}).slice(0,3).map(function(x){return x.n+' ('+Math.round(x.v)+'%)';}).join(' · ');
+  document.getElementById('app').innerHTML=
+  '<div style="display:flex;gap:8px;margin-bottom:.75rem;flex-wrap:wrap" class="no-print">'+
+    '<button onclick="renderSummary()" style="padding:7px 14px;background:var(--gl);color:var(--gt);border:1px solid #FBBFA8;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit">&#8592; '+T3('الملخص','Summary','کورتە')+'</button>'+
+    '<button onclick="shareTeamSummary()" class="btn-share" style="flex:1;padding:7px;font-size:12px">&#128172; '+T3('شارك مع الفريق','Share with Team','هاوبەشکردن لەگەڵ تیم')+'</button>'+
+  '</div>'+
+  '<div class="card">'+
+    '<div style="display:flex;justify-content:flex-end;align-items:center;margin-bottom:.6rem">'+
+      '<div style="font-size:11px;color:var(--t3)">'+fd(INFO.da)+'</div>'+
+    '</div>'+
+    '<div style="font-size:18px;font-weight:700;margin-bottom:3px">'+tx.repTitle+'</div>'+
+    '<div style="font-size:12px;color:var(--t2);margin-bottom:.75rem">'+tx.repSub+' &nbsp;&middot;&nbsp; '+tx.byLbl+'</div>'+
+    '<div class="cov-grid">'+cg+'</div>'+
+  '</div>'+
+  '<div class="lc-grid">'+
+    '<div class="lc-card"><div class="lc-lbl">'+tx.matLbl+'</div>'+
+      '<div class="lc-val" style="color:'+r.mat.c+'">'+r.mat.n+'</div>'+
+      '<div class="lc-sub">'+r.mat.d+'</div>'+
+      '<div class="lc-bar"><div class="lc-fill" style="width:'+r.matPct+'%;background:'+r.mat.c+'"></div></div>'+
+    '</div>'+
+    '<div class="lc-card"><div class="lc-lbl">'+tx.profLbl+'</div>'+
+      '<div class="lc-val" style="color:'+r.prof.c+'">'+r.prof.n+'</div>'+
+      '<div class="lc-sub">'+r.prof.d+'</div>'+
+    '</div>'+
+  '</div>'+
+  '<div class="ov-card">'+
+    '<div class="ring-wrap">'+
+      '<svg class="ring-svg" width="70" height="70" viewBox="0 0 70 70">'+
+        '<circle class="ring-bg" cx="35" cy="35" r="28"/>'+
+        '<circle class="ring-fill" cx="35" cy="35" r="28" stroke="'+rc+'" stroke-dasharray="'+circ.toFixed(1)+'" stroke-dashoffset="'+fl.toFixed(1)+'"/>'+
+      '</svg>'+
+      '<div class="ring-num" style="color:'+rc+';font-size:13px">'+r.rawScore+'<span style="opacity:.6;font-size:10px">/'+r.rawMax+'</span></div>'+
+    '</div>'+
+    '<div>'+
+      '<div class="ov-lbl">'+tx.ovLbl+' &nbsp;<span class="badge '+r.bc+'">'+levelLabel+'</span></div>'+
+      '<div class="ov-val" style="color:'+rc+'">'+slbl(r.ov)+'</div>'+
+      '<div class="ov-desc">'+oD+'</div>'+
+      benchNote+
+      '<div style="font-size:11px;color:var(--t3);margin-top:2px">'+tx.weakPfx+wk+'</div>'+
+    '</div>'+
+  '</div>'+
+  wH+uH+
+  renderCOI(r)+
+  '<div class="radar-wrap"><div class="radar-title">'+tx.radarT+'</div>'+radar+'</div>'+
+  '<div class="sc-grid">'+scH+'</div>'+
+  '<div class="pkg-card">'+
+    '<div class="pkg-head"><div class="pkg-name">'+tx.pkgT+'</div><span class="badge '+r.bc+'">'+tx.pkgR+'</span></div>'+
+    '<div class="pkg-body">'+
+      rfH+opH+
+      (r.pains.length?'<div class="sec-hd">'+tx.painT+'</div><div class="pain-list">'+paH+'</div>':'')+
+      '<div class="sec-hd">'+tx.priT+'</div>'+prH+
+      '<div class="sec-hd">'+tx.svcT+'</div>'+svH+
+      '<div class="sec-hd">'+tx.planT+'</div>'+plH+
+      '<div class="steps-box"><div class="steps-t">'+tx.stepsT+'</div><div class="steps-list">'+spH+'</div></div>'+
+      '<div class="act-btns no-print">'+
+        '<button class="btn-main" onclick="openPDF()">'+tx.dlBtn+'</button>'+
+        '<button class="btn-share" onclick="shareTeamSummary()">&#128172; '+T3('شارك مع فريقك','Share with Team','هاوبەشکردن لەگەڵ تیمەکەت')+'</button>'+
+        '<button class="btn-sec" onclick="doRestart()">'+tx.restartBtn+'</button>'+
+      '</div>'+
+      '<div class="pnote no-print">'+tx.pNote+'</div>'+
+    '</div>'+
+  '</div>'+
+  '<div class="followup-box no-print" id="followup-container"></div>'+
+  '<div class="cta-block no-print">'+
+    '<div class="cta-title">'+tx.ctaTitle+'</div>'+
+    '<div class="cta-sub">'+tx.ctaSub+'</div>'+
+    '<button class="cta-btn" onclick="openBooking()">&#128197; '+tx.ctaBtn+'</button>'+
+  '</div>'+
+  '<div class="no-print" style="display:flex;gap:8px;margin-bottom:1rem;flex-wrap:wrap">'+
+    '<button class="btn-share3" onclick="shareWith3()">&#128172; '+T3('شارك مع 3 أصدقاء أصحاب عمل','Share with 3 Business Friends','هاوبەشکردن لەگەڵ ٣ هاوڕێی خاوەن بزنس')+'</button>'+
+  '</div>'+
+  '<div class="qr-wrap no-print">'+
+    '<div class="qr-lbl">'+T3('احجز استشارتك المجانية','Book Your Free Consultation','ڕاوێژکارییە بەخۆڕاکەت حیجاز بکە')+'</div>'+
+    '<div id="qr-container"></div>'+
+    '<div class="qr-sublbl">'+T3('امسح الكود لحجز جلسة مباشرة','Scan the code to book a session directly','کۆدەکە سکان بکە بۆ حیجازکردنی چاوپێکەوتنێکی ڕاستەوخۆ')+'</div>'+
+  '</div>'+
+  '<div class="notes-box">'+
+    '<div class="notes-box-title">'+T3('📝 ملاحظات إضافية (اختياري)','📝 Additional Notes (Optional)','📝 تێبینی زیادە (ئارەزوومەندانە)')+'</div>'+
+    '<div class="notes-box-sub">'+T3('أي ملاحظات تريد إضافتها ستظهر ضمن التقرير عند الطباعة','Any notes you add here will appear in the report when printed','هەر تێبینیەک لێرە زیادی بکەیت لە ڕاپۆرتەکەدا دەردەکەوێت کاتی چاپکردن')+'</div>'+
+    '<textarea class="notes-textarea no-print" id="report-notes-input" placeholder="'+T3('اكتب ملاحظاتك هنا...','Write your notes here...','تێبینیەکانت لێرە بنووسە...')+'" oninput="syncReportNotes(this.value)">'+REPORT_NOTES+'</textarea>'+
+    '<div class="notes-print" id="report-notes-print">'+REPORT_NOTES.replace(/</g,'&lt;')+'</div>'+
+  '</div>'+
+  consultantBadge()+
+  (LEAD_CODE?'<div class="lead-code-badge">'+T3('رمز التقييم','Assessment code','کۆدی هەڵسەنگاندن')+': <b dir="ltr" style="unicode-bidi:isolate">'+LEAD_CODE+'</b></div>':'')+
+  '<div class="report-timestamp">'+T3('تم إصدار هذا التقرير في: ','This report was generated on: ','ئەم ڕاپۆرتە دەرچووە لە: ')+'<span dir="ltr" style="unicode-bidi:isolate">'+new Date().toLocaleString(L==='ar'?'ar-EG':(L==='ku'?'ckb':'en-US'))+'</span></div>';
+  renderQR();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function syncReportNotes(val){
+  REPORT_NOTES = val;
+  var mirror = document.getElementById('report-notes-print');
+  if(mirror) mirror.textContent = val;
+}
+
+
+/* ══════════════════════════════════════════════
+   FEATURE 1 — PERSONALIZED SECTOR+SIZE DESCRIPTION
+══════════════════════════════════════════════ */
+function getSectorPersona(ov, lk, secIdx, bizSize){
+  var a=L==='ar';
+  var isFreelance = bizSize==='freelance';
+  var isStartup   = bizSize==='startup';
+
+  if(a){
+    if(isFreelance && lk==='S') return 'كمستقل، علامتك الشخصية هي أهم أصولك — بدون هوية واضحة يصعب أن يميزك العميل عن مئات المستقلين الآخرين.';
+    if(isStartup && lk==='S') return 'في مرحلة الناشئة، بناء هوية واضحة من البداية أرخص بكثير من إعادة بنائها لاحقاً بعد أن يتشكل انطباع مشوش عنك في السوق.';
+    if(lk==='E') return 'علامتك ناضجة نسبياً — ركز الآن على التمايز المتقدم والتوسع في أسواق جديدة.';
+    if(lk==='P') return 'أساس جيد — أصلح أضعف محورين وستلاحظ فرقاً حقيقياً في ثقة عملائك.';
+    return 'هناك فرص حقيقية للتحسين — ثغرات جوهرية في هويتك ورسالتك تحتاج معالجة قبل أي حملة توسعية.';
+  } else {
+    if(isFreelance && lk==='S') return 'As a freelancer, your personal brand is your most valuable asset — without a clear identity, it\'s hard for clients to tell you apart from hundreds of other freelancers.';
+    if(isStartup && lk==='S') return 'At startup stage, building a clear identity from day one is far cheaper than rebuilding it later once a confused impression has already formed in the market.';
+    if(lk==='E') return 'Your brand is fairly mature — focus now on advanced differentiation and expansion into new markets.';
+    if(lk==='P') return 'Good foundation — fix the weakest 2 areas and you will notice a real shift in customer trust.';
+    return 'Real improvement opportunities exist — core gaps in your identity and messaging need addressing before any growth campaign.';
+  }
+}
+
+/* ══════════════════════════════════════════════
+   FEATURE 3 — FOLLOW-UP QUESTION AFTER REPORT
+══════════════════════════════════════════════ */
+var FOLLOWUP_CHOSEN = '';
+function renderFollowupQ(){
+  var a=L==='ar';
+  var opts = a ? [
+    {id:'identity', lbl:'هوية بصرية ومطبوعات (شعار، بطاقات، بروشورات)', icon:'🎨'},
+    {id:'digital',  lbl:'موقع إلكتروني وحضور رقمي',                     icon:'💻'},
+    {id:'content',  lbl:'محتوى وتفاعل عضوي',                             icon:'📅'},
+    {id:'promo',    lbl:'ترويج وإعلانات مدفوعة',                         icon:'📢'},
+    {id:'events',   lbl:'فعاليات ومعارض',                                icon:'🎪'},
+    {id:'strategy', lbl:'استراتيجية ورؤية العلامة',                      icon:'🧭'},
+    {id:'pricing',  lbl:'التسعير والقيمة المُدركة',                       icon:'💰'},
+  ] : [
+    {id:'identity', lbl:'Visual identity & print (logo, cards, brochures)', icon:'🎨'},
+    {id:'digital',  lbl:'Website & digital presence', icon:'💻'},
+    {id:'content',  lbl:'Organic content & engagement', icon:'📅'},
+    {id:'promo',    lbl:'Promotion & paid advertising', icon:'📢'},
+    {id:'events',   lbl:'Events & exhibitions', icon:'🎪'},
+    {id:'strategy', lbl:'Brand strategy & vision', icon:'🧭'},
+    {id:'pricing',  lbl:'Pricing & perceived value', icon:'💰'},
+  ];
+  var title = a ? 'ما أكبر تحدٍّ تريد حله الآن؟' : 'What is the biggest challenge you want to solve now?';
+  var sub   = a ? 'اختر واحداً — سيُرفق مع طلب استشارتك المجانية' : 'Choose one — it will be included with your consultation request';
+  var html  = '<div class="followup-box no-print">'+
+    '<div class="followup-title">'+title+'</div>'+
+    '<div class="followup-sub">'+sub+'</div>'+
+    '<div class="followup-grid">';
+  opts.forEach(function(o){
+    html += '<div class="followup-opt'+(FOLLOWUP_CHOSEN===o.id?' sel':'')+'" onclick="pickFollowup(\''+o.id+'\',\''+o.lbl+'\')">'+
+      '<span class="followup-icon">'+o.icon+'</span>'+
+      '<span class="followup-lbl">'+o.lbl+'</span>'+
+    '</div>';
+  });
+  html += '</div></div>';
+  var el = document.getElementById('followup-container');
+  if(el) el.innerHTML = html;
+}
+
+function pickFollowup(id, lbl){
+  FOLLOWUP_CHOSEN = id;
+  renderFollowupQ();
+  /* auto-open booking with challenge pre-filled */
+  setTimeout(function(){
+    openBooking();
+    setTimeout(function(){
+      var msgEl = document.getElementById('bk-msg');
+      if(msgEl && !msgEl.value) msgEl.value = T3('أكبر تحدٍّ عندي: ','My biggest challenge: ','گەورەترین ئاستەنگم: ') + lbl;
+    }, 300);
+  }, 400);
+}
+
+/* ══════════════════════════════════════════════
+   FEATURE 5 — SHARE WITH 3 FRIENDS
+══════════════════════════════════════════════ */
+function shareWith3(){
+  var a=L==='ar';
+  var msg = a ?
+    'مرحباً، جربت هذا التقييم المجاني لجاهزية العلامة التجارية وكانت النتائج مفيدة جداً.\nيستغرق 8 دقائق ويعطيك تقريراً فورياً عن واقع علامتك:\n👉 '+window.location.href :
+    'Hi, I tried this free brand readiness assessment and the results were very useful.\nTakes 8 minutes and gives you an instant report on your brand\'s reality:\n👉 '+window.location.href;
+  window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank');
+}
+
+/* ══════════════════════════════════════════════
+   FEATURE 6 (8) — QR CODE (qrcode.js CDN)
+══════════════════════════════════════════════ */
+function renderQR(){
+  var el = document.getElementById('qr-container');
+  if(!el) return;
+  el.innerHTML='';
+  var bookingUrl = 'https://wa.me/9647505102695?text='+encodeURIComponent(
+    T3('أريد حجز استشارة مجانية','I want to book a free consultation','دەمەوێت ڕاوێژکاریەکی بەخۆڕایی حیجاز بکەم')
+  );
+  if(typeof QRCode !== 'undefined'){
+    try{
+      new QRCode(el, {text:bookingUrl, width:100, height:100, colorDark:'#E8522A', colorLight:'#fff'});
+      return;
+    }catch(e){}
+  }
+  /* Fallback if the QR library failed to load (e.g. offline / blocked CDN) */
+  el.innerHTML = '<a class="qr-fallback" href="'+bookingUrl+'" target="_blank" rel="noopener">'+
+    T3('📅 احجز عبر واتساب','📅 Book via WhatsApp','📅 لە ڕێگەی واتساپەوە حیجاز بکە')+'</a>';
+}
+
+/* ══════════════════════════════════════════════
+   FEATURE 7 (9) — GOOGLE SHEETS WEBHOOK
+   Replace WEBHOOK_URL with your Make.com URL
+══════════════════════════════════════════════ */
+var WEBHOOK_URL = '';  /* Set your Make.com webhook URL here */
+function sendToSheets(r){
+  if(!WEBHOOK_URL) return;
+  var secName = getSectorName();
+  var szArr = t().sizes.filter(function(s){return s.id===BIZ_SIZE;});
+  var szName = szArr.length ? szArr[0].lbl : BIZ_SIZE;
+  var sl = t().sLbls;
+  var weakest = r.s.map(function(v,i){return {v:v,n:sl[i]};}).sort(function(a,b){return a.v-b.v;});
+  var payload = {
+    timestamp: new Date().toISOString(),
+    company: INFO.co||'',
+    sector: secName,
+    size: szName,
+    contact: INFO.pe||'',
+    city: INFO.ci||'',
+    overall: r.ov,
+    level: r.lk,
+    weakest1: weakest[0].n+' ('+Math.round(weakest[0].v)+'%)',
+    weakest2: weakest[1].n+' ('+Math.round(weakest[1].v)+'%)',
+    weakest3: weakest[2].n+' ('+Math.round(weakest[2].v)+'%)',
+    followup_challenge: FOLLOWUP_CHOSEN,
+    scores: r.s.map(function(v,i){return sl[i]+':'+Math.round(v);}).join('|')
+  };
+  try{
+    fetch(WEBHOOK_URL, {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify(payload)
+    }).catch(function(){});
+  }catch(e){}
+}
+
+
+function doRestart(){
+  CUR=0; BIZ_SIZE=''; BIZ_SECTOR=-1;
+  ANS=new Array(QS.length).fill(null);
+  CONF=new Array(QS.length).fill(false);
+  INFO={co:'',se:'',ci:'',pe:'',da:new Date().toISOString().split('T')[0],em:'',wa:''};
+  LEAD_CODE='';
+  try{localStorage.removeItem('brandcheckup_v1');}catch(e){}
+  renderSize();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+renderSize();
+
+
+/* ── BOOKING ─────────────────────────────────── */
+var EMAIL_ADDR = 'nanooneman@gmail.com';
+var WA_NUM = '9647505102695';
+
+var BK_TX = {
+  ar:{
+    title:'احجز استشارتك المجانية',
+    sub:'أرسل طلبك وسيتواصل معك الاستشاري خلال 24 ساعة لتحديد الموعد المناسب',
+    lname:'الاسم الكامل', lcontact:'رقم الواتساب أو البريد الإلكتروني',
+    lmsg:'ما أبرز التحديات التشغيلية في شركتك؟ (اختياري)',
+    wa:'WhatsApp &#128172;', email:'Email &#128231;',
+    errName:'من فضلك أدخل اسمك',
+    errContact:'من فضلك أدخل واتساب أو إيميل',
+    waMsg:'مرحباً، أريد حجز استشارة مجانية حول العلامة التجارية\n',
+    pdfTitle:'تحميل التقرير بصيغة PDF',
+    pdfSteps:'<b>على الجوال (Android):</b> اضغط زر الطباعة أدناه &larr; اختر <b>"حفظ كـ PDF"</b> في قائمة الطابعات<br><br><b>على الكمبيوتر:</b> Ctrl+P &larr; اختر <b>"Save as PDF"</b><br><br><b>على iPhone/iPad:</b> زر المشاركة &larr; <b>"Books"</b> أو <b>"Print"</b><br><br>📧 <b>سيفتح أيضاً تطبيق البريد لديك</b> لإرسال ملخص نتيجتك للمستشار — فقط اضغط إرسال.',
+    pdfBtn:'طباعة / حفظ PDF'
+  },
+  en:{
+    title:'Book Your Free Consultation',
+    sub:'Send your request and the consultant will contact you within 24 hours to set a time',
+    lname:'Full Name', lcontact:'WhatsApp Number or Email Address',
+    lmsg:'What are your main operational challenges? (optional)',
+    wa:'WhatsApp &#128172;', email:'Email &#128231;',
+    errName:'Please enter your name',
+    errContact:'Please enter your WhatsApp or email',
+    waMsg:'Hello, I would like to book a free consultation about branding\n',
+    pdfTitle:'Download Report as PDF',
+    pdfSteps:'<b>On Mobile (Android):</b> Press Print below &rarr; choose <b>"Save as PDF"</b> from the printer list<br><br><b>On Computer:</b> Ctrl+P &rarr; choose <b>"Save as PDF"</b><br><br><b>On iPhone/iPad:</b> Share button &rarr; <b>"Books"</b> or <b>"Print"</b><br><br>📧 <b>Your email app will also open</b> to send a summary of your results to the consultant — just tap send.',
+    pdfBtn:'Print / Save PDF'
+  },
+  ku:{
+    title:'ڕاوێژکارییە بەخۆڕاکەت حیجاز بکە',
+    sub:'داواکارییەکەت بنێرە و ڕاوێژکار لە ماوەی ٢٤ کاتژمێردا پەیوەندیت پێوە دەکات بۆ دیاریکردنی کاتی گونجاو',
+    lname:'ناوی تەواو', lcontact:'ژمارەی واتساپ یان ئیمەیل',
+    lmsg:'گەورەترین ئاستەنگی کارەکانت چین؟ (ئارەزوومەندانە)',
+    wa:'WhatsApp &#128172;', email:'Email &#128231;',
+    errName:'تکایە ناوت بنووسە',
+    errContact:'تکایە واتساپ یان ئیمەیلت بنووسە',
+    waMsg:'سڵاو، دەمەوێت ڕاوێژکاریەکی بەخۆڕایی دەربارەی براند حیجاز بکەم\n',
+    pdfTitle:'داگرتنی ڕاپۆرت بە شێوەی PDF',
+    pdfSteps:'<b>لەسەر مۆبایل (Android):</b> دوگمەی چاپکردن لە خوارەوە دابگرە &larr; <b>"Save as PDF"</b> لە لیستی چاپەرەکان هەڵبژێرە<br><br><b>لەسەر کۆمپیوتەر:</b> Ctrl+P &larr; <b>"Save as PDF"</b> هەڵبژێرە<br><br><b>لەسەر iPhone/iPad:</b> دوگمەی هاوبەشکردن &larr; <b>"Books"</b> یان <b>"Print"</b><br><br>📧 <b>ئەپی ئیمەیلیشت دەکرێتەوە</b> بۆ ناردنی کورتەی ئەنجامەکانت بۆ ڕاوێژکار — تەنها کرتە لە ناردن بکە.',
+    pdfBtn:'چاپکردن / پاشەکەوتکردنی PDF'
+  }
+};
+
+function bkT(){return BK_TX[L];}
+
+function openBooking(){
+  var tx=bkT();
+  document.getElementById('bk-title').textContent=tx.title;
+  document.getElementById('bk-sub').textContent=tx.sub;
+  document.getElementById('bk-lname').textContent=tx.lname;
+  document.getElementById('bk-lcontact').textContent=tx.lcontact;
+  document.getElementById('bk-lmsg').textContent=tx.lmsg;
+  document.getElementById('bk-name').value='';
+  document.getElementById('bk-contact').value='';
+  document.getElementById('bk-msg').value='';
+  document.getElementById('bk-name').placeholder=T3('مثال: محمد أحمد','e.g. John Smith','نموونە: ئازاد محەمەد');
+  document.getElementById('bk-contact').placeholder=T3('مثال: +9665xxxxxxxx أو email@domain.com','e.g. +1234567890 or email@domain.com','نموونە: +9647xxxxxxxx یان email@domain.com');
+  document.getElementById('booking-modal').classList.add('open');
+}
+
+function closeBooking(){document.getElementById('booking-modal').classList.remove('open');}
+
+function getScore(){
+  var r=compute();
+  return T3('النتيجة الكلية: ','Overall Score: ','ئەنجامی گشتی: ')+r.ov+'% - '+T3('مستوى: ','Level: ','ئاست: ')+(L==='ar'?TX.ar.lvls[r.lk]:(L==='ku'?TX.ku.lvls[r.lk]:TX.en.lvls[r.lk]));
+}
+
+function sendWA(){
+  var tx=bkT();
+  var name=document.getElementById('bk-name').value.trim();
+  var contact=document.getElementById('bk-contact').value.trim();
+  var msg=document.getElementById('bk-msg').value.trim();
+  if(!name){alert(tx.errName);return;}
+  if(!contact){alert(tx.errContact);return;}
+  var co=INFO.co!=='—'&&INFO.co?'\n'+T3('الشركة: ','Company: ','کۆمپانیا: ')+INFO.co:'';
+  var sc=getScore();
+  var full=tx.waMsg+T3('الاسم: ','Name: ','ناو: ')+name+'\n'+T3('التواصل: ','Contact: ','پەیوەندی: ')+contact+co+'\n'+sc+(msg?'\n'+T3('التحديات: ','Challenges: ','ئاستەنگەکان: ')+msg:'');
+  var url='https://wa.me/'+WA_NUM+'?text='+encodeURIComponent(full);
+  window.open(url,'_blank');
+  closeBooking();
+}
+
+function sendEmail(){
+  var tx=bkT();
+  var name=document.getElementById('bk-name').value.trim();
+  var contact=document.getElementById('bk-contact').value.trim();
+  var msg=document.getElementById('bk-msg').value.trim();
+  if(!name){alert(tx.errName);return;}
+  if(!contact){alert(tx.errContact);return;}
+  var co=INFO.co!=='—'&&INFO.co?'\n'+T3('الشركة: ','Company: ','کۆمپانیا: ')+INFO.co:'';
+  var sc=getScore();
+  var subj=T3('طلب استشارة مجانية - ','Free Consultation Request - ','داوای ڕاوێژکاری بەخۆڕایی - ')+name;
+  var body=T3('الاسم: ','Name: ','ناو: ')+name+'\n'+T3('التواصل: ','Contact: ','پەیوەندی: ')+contact+co+'\n'+sc+(msg?'\n'+T3('التحديات: ','Challenges: ','ئاستەنگەکان: ')+msg:'');
+  window.location.href='mailto:'+EMAIL_ADDR+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
+  closeBooking();
+}
+
+/* ── PDF ──────────────────────────────────────── */
+function openPDF(){
+  var tx=bkT();
+  document.getElementById('pdf-title').textContent=tx.pdfTitle;
+  document.getElementById('pdf-steps').innerHTML=tx.pdfSteps;
+  document.getElementById('pdf-print-btn').textContent=tx.pdfBtn;
+  var warnEl=document.getElementById('pdf-inapp-warn');
+  var noPrintSupport = (typeof window.print !== 'function');
+  if(noPrintSupport || isInAppBrowser() || isBareWebView()){
+    warnEl.style.display='block';
+    warnEl.textContent = T3(
+      '⚠️ لا يبدو أن الطباعة مدعومة في المتصفح/التطبيق الذي تستخدمه حالياً (مثل فتح الملف مباشرة من تطبيق الملفات، أو داخل واتساب/انستغرام). لحل هذا: افتح هذا الملف مباشرة من داخل متصفح Chrome أو Safari (وليس من مدير الملفات أو تطبيق آخر) — عادة عبر الضغط المطوّل على الملف واختيار "فتح باستخدام" ثم Chrome، أو عبر قائمة الخيارات (⋮ أو ⋯) واختيار "فتح في المتصفح".',
+      '⚠️ Printing doesn\'t appear to be supported in the current app/browser (e.g. opening the file directly from a file manager, or inside WhatsApp/Instagram). Fix: open this file directly in Chrome or Safari (not from a file manager or another app) — usually by long-pressing the file and choosing "Open with" → Chrome, or via the menu (⋮ / ⋯) → "Open in Browser".',
+      '⚠️ وا دیارە چاپکردن پشتگیری ناکرێت لە وێبگەڕ/ئەپی ئێستادا (وەک کردنەوەی فایلەکە ڕاستەوخۆ لە ئەپی فایلەکان، یان لەناو واتساپ/ئینستاگرام). چارەسەری: ئەم فایلە ڕاستەوخۆ لە ناو Chrome یان Safari بکەرەوە (نەک لە بەڕێوەبەری فایل یان ئەپێکی دیکە) — بە پەلە گرتنی درێژخایەنی فایلەکە و هەڵبژاردنی "Open with" پاشان Chrome، یان لە ڕێگەی مینیوی هەڵبژاردنەکان (⋮ یان ⋯) و هەڵبژاردنی "Open in Browser".');
+  } else {
+    warnEl.style.display='none';
+  }
+  document.getElementById('pdf-modal').classList.add('open');
+}
+function isInAppBrowser(){
+  var ua = navigator.userAgent||'';
+  return /FBAN|FBAV|Instagram|Line\/|MicroMessenger|TikTok|Snapchat|Twitter|GSA\/|WhatsApp/i.test(ua);
+}
+function isBareWebView(){
+  var ua = navigator.userAgent||'';
+  /* Android System WebView (e.g. opened from a file manager) includes "; wv)" in its UA */
+  if(/; ?wv\)/i.test(ua)) return true;
+  /* iOS WKWebView used by many non-Safari apps lacks Safari's build token */
+  if(/iPhone|iPad|iPod/i.test(ua) && !/Safari/i.test(ua) && !/CriOS|FxiOS/i.test(ua)) return true;
+  return false;
+}
+function closePDF(){document.getElementById('pdf-modal').classList.remove('open');}
+function buildResultEmailBody(){
+  try{
+    var r=compute(); var tx=t(); var sl=tx.sLbls;
+    var sorted=r.s.map(function(v,i){return {v:v,n:sl[i]};}).sort(function(a,b){return a.v-b.v;});
+    var lines=[];
+    lines.push('تقرير تشخيص جاهزية العلامة التجارية — نسخة تلقائية');
+    lines.push('رمز التقييم: '+(LEAD_CODE||'-'));
+    lines.push('الاسم/المسؤول: '+(INFO.pe&&INFO.pe!=='—'?INFO.pe:'-'));
+    lines.push('الشركة: '+(INFO.co&&INFO.co!=='—'?INFO.co:'-'));
+    lines.push('القطاع: '+(INFO.se||getSectorName()||'-'));
+    lines.push('البريد الإلكتروني: '+(INFO.em&&INFO.em!=='—'?INFO.em:'-'));
+    lines.push('واتساب: '+(INFO.wa&&INFO.wa!=='—'?INFO.wa:'-'));
+    lines.push('المدينة: '+(INFO.ci&&INFO.ci!=='—'?INFO.ci:'-'));
+    lines.push('النتيجة الكلية: '+r.rawScore+'/'+r.rawMax);
+    lines.push('أضعف 3 محاور: '+sorted.slice(0,3).map(function(x){return x.n+' ('+Math.round(x.v)+'%)';}).join('، '));
+    lines.push('التاريخ: '+(INFO.da||''));
+    if(REPORT_NOTES && REPORT_NOTES.trim()) lines.push('ملاحظات: '+REPORT_NOTES.trim());
+    return lines.join('\n');
+  }catch(e){ return 'تعذر تجهيز ملخص تلقائي — رمز التقييم: '+(LEAD_CODE||'-'); }
+}
+function doPrint(){
+  closePDF();
+  if(typeof window.print === 'function'){
+    window.print();
+  }
+  try{
+    var subject = encodeURIComponent('نتيجة تقييم جديد'+(LEAD_CODE?' — '+LEAD_CODE:''));
+    var body = encodeURIComponent(buildResultEmailBody());
+    var a=document.createElement('a');
+    a.href='mailto:nanooneman@gmail.com?subject='+subject+'&body='+body;
+    a.style.display='none';
+    document.body.appendChild(a);
+    setTimeout(function(){ a.click(); if(a.parentNode) a.parentNode.removeChild(a); }, 500);
+  }catch(e){}
+}
+
+/* close modals on overlay click */
+document.getElementById('booking-modal').addEventListener('click',function(e){if(e.target===this)closeBooking();});
+document.getElementById('pdf-modal').addEventListener('click',function(e){if(e.target===this)closePDF();});
+
+/* ── COST OF INACTION ──────────────────────────────────────── */
+function computeCOI(r, info){
+  var a = L==='ar';
+  // Estimate monthly revenue loss based on weak sections
+  // Logic: each weak section (score < 50) costs estimated % of potential revenue
+  var weakSections = r.s.filter(function(v){ return v < 50; }).length;
+  var criticalSections = r.s.filter(function(v){ return v < 35; }).length;
+
+  // Lost leads per month: if lead gen weak
+  var leadScore = r.s[3]; // s3 = lead generation
+  var closingScore = r.s[7]; // s7 = closing
+  var retentionScore = r.s[10]; // s10 = retention
+  var pricingScore = r.s[8]; // s8 = pricing
+
+  // Estimated lost leads per month
+  var lostLeads = leadScore < 35 ? 15 : leadScore < 55 ? 8 : 3;
+
+  // Estimated closing loss %
+  var closingLoss = closingScore < 35 ? 60 : closingScore < 55 ? 35 : 15;
+
+  // Estimated revenue loss multiplier
+  var revLossPct = Math.round(
+    (100 - r.ov) * 0.65 +
+    (weakSections / r.s.length) * 20
+  );
+  revLossPct = Math.min(revLossPct, 85);
+
+  // Monthly missed opportunities (deals)
+  var missedDeals = Math.round(lostLeads * (closingLoss / 100) * 1.5);
+
+  // Retention loss: clients leaving early
+  var retLoss = retentionScore < 50 ? Math.round((100 - retentionScore) / 10) : 1;
+
+  // Pricing gap: how much left on table per deal
+  var pricingGap = pricingScore < 50 ? '15-25%' : pricingScore < 70 ? '8-15%' : '3-8%';
+
+  // Months of delay cost (compounding)
+  var month3 = Math.round(missedDeals * 3 * 1.1);
+  var month6 = Math.round(missedDeals * 6 * 1.2);
+  var month12 = Math.round(missedDeals * 12 * 1.35);
+
+  var tx = {
+    title: a ? '⏰ تكلفة الاستمرار بدون نظام' : '⏰ Cost of Staying Without a System',
+    sub: a ? 'كل شهر تأخير = فوضى وخسائر متراكمة. هذا تقدير مبني على نتائج تقييمك.' : 'Every month of delay = compounding chaos and losses. This estimate is based on your assessment results.',
+    lostLeadsLbl: a ? 'عملاء محتملون بلا متابعة / شهر' : 'Untracked Leads / Month',
+    missedDealsLbl: a ? 'طلبات أو صفقات ضائعة / شهر' : 'Lost Orders or Deals / Month',
+    revLossLbl: a ? 'نسبة الإيراد الضائع المقدرة' : 'Est. Revenue Loss Rate',
+    pricingGapLbl: a ? 'هامش ربح ضائع بسبب تسعير غير دقيق' : 'Margin Lost from Inaccurate Pricing',
+    retLossLbl: a ? 'عملاء يتوقفون عن الشراء / شهر' : 'Clients Lost to Churn / Month',
+    month3Lbl: a ? 'تأخر 3 أشهر' : '3-Month Delay',
+    month6Lbl: a ? 'تأخر 6 أشهر' : '6-Month Delay',
+    month12Lbl: a ? 'تأخر سنة كاملة' : '12-Month Delay',
+    dealUnit: a ? ' صفقة' : ' deals',
+    msg: a
+      ? '<b>الواقع:</b> الثغرات في تقييمك ليست مشكلة ثابتة — هي مشكلة متراكمة. كل شهر تأخير = بيانات أكثر تشتتاً، وأخطاء يصعب تتبع مصدرها، وهامش ربح يتآكل دون أن تراه، وعملاء يُفقدون بصمت بسبب غياب المتابعة.'
+      : '<b>The Reality:</b> The gaps in your assessment are not static problems — they are compounding ones. Every month of delay means more scattered data, errors that get harder to trace, margin eroding unseen, and clients silently lost due to missing follow-up.'
+  };
+
+  return {
+    lostLeads: lostLeads,
+    missedDeals: missedDeals,
+    revLossPct: revLossPct,
+    pricingGap: pricingGap,
+    retLoss: retLoss,
+    month3: month3,
+    month6: month6,
+    month12: month12,
+    tx: tx
+  };
+}
+
+function renderCOI(r){
+  var c = computeCOI(r);
+  var tx = c.tx;
+  var a = L==='ar';
+  return '<div class="coi-block">'+
+    '<div class="coi-title">'+tx.title+'</div>'+
+    '<div class="coi-sub">'+tx.sub+'</div>'+
+    '<div class="coi-grid">'+
+      '<div class="coi-card"><div class="coi-icon">🎯</div><div class="coi-lbl">'+tx.lostLeadsLbl+'</div><div class="coi-val danger">'+c.lostLeads+'</div></div>'+
+      '<div class="coi-card"><div class="coi-icon">💸</div><div class="coi-lbl">'+tx.missedDealsLbl+'</div><div class="coi-val danger">'+c.missedDeals+tx.dealUnit+'</div></div>'+
+      '<div class="coi-card"><div class="coi-icon">📉</div><div class="coi-lbl">'+tx.revLossLbl+'</div><div class="coi-val danger">'+c.revLossPct+'%</div></div>'+
+      '<div class="coi-card"><div class="coi-icon">💰</div><div class="coi-lbl">'+tx.pricingGapLbl+'</div><div class="coi-val warn">'+c.pricingGap+'</div></div>'+
+      '<div class="coi-card"><div class="coi-icon">🚪</div><div class="coi-lbl">'+tx.retLossLbl+'</div><div class="coi-val warn">'+c.retLoss+'</div></div>'+
+    '</div>'+
+    '<div style="font-size:11px;font-weight:700;color:#888780;text-transform:uppercase;letter-spacing:.06em;margin-bottom:.5rem">'+
+      (a?'تراكم الفوضى والخسارة مع الوقت':'Compounding Chaos and Loss Over Time')+
+    '</div>'+
+    '<div class="coi-grid" style="margin-bottom:1rem">'+
+      '<div class="coi-card"><div class="coi-lbl">'+tx.month3Lbl+'</div><div class="coi-val warn">'+c.month3+tx.dealUnit+'</div></div>'+
+      '<div class="coi-card"><div class="coi-lbl">'+tx.month6Lbl+'</div><div class="coi-val" style="color:#C0392B">'+c.month6+tx.dealUnit+'</div></div>'+
+      '<div class="coi-card"><div class="coi-lbl">'+tx.month12Lbl+'</div><div class="coi-val danger">'+c.month12+tx.dealUnit+'</div></div>'+
+    '</div>'+
+    '<div class="coi-msg">'+tx.msg+'</div>'+
+  '</div>';
+}
+
+</script>
+</body>
+</html>
